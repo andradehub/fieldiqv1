@@ -467,7 +467,7 @@ Bibliotecas principais: Express, PGlite, `pg`, Chart.js, Lucide e Inter local. V
 ```text
 fieldiqv1/
 ├── server/                     API, autenticação, banco e regras de domínio
-├── api/handler.js               Entrada para execução serverless
+├── server/vercel.mjs            Entrada para execução serverless
 ├── database/                   Migrações SQL 001 a 009
 ├── fieldiqarchives/public/
 │   ├── index.html              Área interna
@@ -574,7 +574,7 @@ npm test
 npm run build
 ```
 
-A revisão atual inclui **53 arquivos JavaScript e 47 testes automatizados**, além do build. Cobrem autenticação, autorização, operação, métricas, persistência, retirada da importação, notificações, push e demonstração ampliada. O transporte push é cifrado pela biblioteca real e inspecionado com rede simulada; não comprova entrega física em celular.
+A revisão atual inclui **54 arquivos JavaScript e 47 testes automatizados**, além do build. Cobrem autenticação, autorização, operação, métricas, persistência, retirada da importação, notificações, push e demonstração ampliada. O transporte push é cifrado pela biblioteca real e inspecionado com rede simulada; não comprova entrega física em celular.
 
 ### Interface
 
@@ -607,7 +607,7 @@ Capturas e relatórios são gerados em `test-results/redesign`, `test-results/op
 A configuração da Vercel está versionada, mas **a implantação em nuvem e o banco remoto ainda precisam ser configurados e validados**.
 
 1. Importe a versão/branch do repositório que deseja publicar, usando a **raiz** como diretório do projeto.
-2. Selecione framework Other. `npm run build` gera `public/`.
+2. Selecione framework Other. `npm run build` gera `public/` para o uso local. Na Vercel, `node scripts/build-vercel.mjs` prepara `.vercel/output/` no formato Build Output API v3, com estáticos e função Node.js 24.
    A configuração versionada executa `npm ci --omit=dev` antes do build, usando o lockfile. Chart.js, Lucide e Inter são dependências de produção e precisam estar instaladas para copiar os recursos locais. O comando explícito evita que uma configuração anterior do painel pule essa instalação.
 3. Configure `DATABASE_URL` de um PostgreSQL persistente acessível ao servidor, com TLS/certificados válidos e conexão recomendada pelo provedor.
    Na integração Neon, o prefixo `DATABASE` gera `DATABASE_URL`. Separe o banco de Preview do ambiente de produção. As variáveis `DEMO_MODE`/`DEMO_PASSWORD` da demonstração devem ficar restritas ao ambiente/branch destinado aos testes.
@@ -616,7 +616,7 @@ A configuração da Vercel está versionada, mas **a implantação em nuvem e o 
 6. Confira permissões e dados de demonstração antes de usar o ambiente publicado.
 7. Depois de publicar, valide login, isolamento de clientes/zonas, triagem, trabalho em equipe, anexos, encerramento e persistência.
 
-A API serverless usa [api/handler.js](api/handler.js). A configuração declara explicitamente os builders Node e static-build, com versões fixadas, e encaminha a API para a saída `/api/handler.js`, preservando os caminhos originais. Essa configuração de compatibilidade usa `builds`, em vez da autodetecção que não disponibilizou a API nas prévias verificadas. Não coloque credenciais em HTML, no repositório ou na saída de build. A publicação do código no GitHub não representa, por si só, implantação da aplicação.
+A API serverless usa [server/vercel.mjs](server/vercel.mjs). O [build de publicação](scripts/build-vercel.mjs) inclui a entrada, módulos do servidor, SQL, módulos compartilhados e dependências de produção em `functions/api.func`, com tempo máximo de 60 segundos. A rota `/api` recebe os caminhos operacionais originais. Só diretórios permitidos são copiados; `.env`, `.fieldiq`, sessões e backups não integram o pacote. A configuração usa o [Build Output API oficial](https://vercel.com/docs/build-output-api), sem os builders legados. Não coloque credenciais no frontend ou no repositório. Publicar código não comprova a operação do banco remoto.
 
 ## Solução de problemas
 

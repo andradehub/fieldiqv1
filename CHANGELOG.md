@@ -20,6 +20,14 @@ Este histórico registra o problema que motivou cada entrega e seu efeito na apl
 
 **Build da função:** a prévia `2ecfd58` também retornou 404 na API. A configuração passa a declarar builders Node/static-build com versões fixadas, incluindo SQL e o destino da função com extensão, conforme a saída desse builder. Trata-se de configuração de compatibilidade com `builds`; a documentação da Vercel prefere autodetecção/`functions` para novos projetos. A disponibilidade remota precisa ser verificada após o deploy.
 
+### Pacote explícito no Build Output API
+
+**Motivo:** as tentativas por autodetecção e builders não disponibilizaram a API; as respostas remotas continuaram em 404, incluindo o teste sem cache. O build de publicação agora produz o formato oficial v3 com a função Node e estáticos explícitos, sem depender de descoberta de arquivos.
+
+**Alteração:** `scripts/build-vercel.mjs` gera `static/`, `functions/api.func` e as rotas do formato v3. `server/vercel.mjs` mantém a entrada compartilhada, inclui resposta 503 sem cache quando o banco está indisponível e usa o runtime Node.js 24 no pacote. Lista explícita de diretórios inclui SQL e módulos compartilhados, sem copiar `.env`, `.fieldiq`, sessões ou backups. `npm start` e o banco local continuam com a entrada de servidor existente.
+
+**Verificação:** build com dependências de produção instalado em pasta isolada, importação da função empacotada sem depender dos arquivos externos, inspeção do conteúdo/tamanho e retorno 503 sem cache nas duas tentativas sem banco; 54 arquivos JavaScript conferidos. A confirmação remota e o teste de login/PostgreSQL continuam necessários.
+
 ## 2026-11-27 — Web Push e base fictícia reproduzível
 
 **Motivo:** a central interna não entrega avisos com o aplicativo fechado. A demonstração ampla anterior existia apenas na base local e precisava ser reproduzível sem restaurar a importação retirada. O responsável confirmou push genérico na tela bloqueada e avatares ilustrados.

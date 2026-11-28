@@ -1,0 +1,23 @@
+import './build.mjs';
+import {cp,mkdir,rm,writeFile,readFile,access} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const output=path.resolve(root,'.vercel','output');
+if(output!==path.join(path.resolve(root),'.vercel','output'))throw Error('Diretório de saída inesperado.');
+await rm(output,{recursive:true,force:true});
+await mkdir(output,{recursive:true});
+await cp(path.join(root,'public'),path.join(output,'static'),{recursive:true});
+const functionDir=path.join(output,'functions','api.func');
+await mkdir(functionDir,{recursive:true});
+// Explicit source allowlist: never copy .env, .fieldiq, sessions or backups.
+for(const item of ['server','database','node_modules'])await cp(path.join(root,item),path.join(functionDir,item),{recursive:true});
+const shared='fieldiqarchives/public/assets/js/core';
+await cp(path.join(root,shared),path.join(functionDir,shared),{recursive:true});
+await writeFile(path.join(functionDir,'package.json'),JSON.stringify({type:'module',private:true}));
+await writeFile(path.join(functionDir,'.vc-config.json'),JSON.stringify({runtime:'nodejs24.x',handler:'server/vercel.mjs',launcherType:'Nodejs',maxDuration:60}));
+await writeFile(path.join(output,'config.json'),JSON.stringify({version:3,routes:[{src:'/api(?:/.*)?',dest:'/api'},{handle:'filesystem'}]}));
+for(const file of ['server/vercel.mjs','server/demo-avatars.json','database/009-demonstracao.sql','node_modules/pg/package.json',shared+'/jobs.js'])await access(path.join(functionDir,file));
+const config=JSON.parse(await readFile(path.join(output,'config.json'),'utf8'));
+if(config.version!==3)throw Error('Formato de saída inválido.');
+console.log('Build Output API v3: interface estática e função Node.js 24 preparadas; dados e segredos locais excluídos.');

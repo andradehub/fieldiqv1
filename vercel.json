@@ -1,21 +1,4 @@
 {
-  "builds": [
-    {
-      "src": "api/handler.js",
-      "use": "@vercel/node@32.0.0",
-      "config": { "includeFiles": "database/**" }
-    },
-    {
-      "src": "package.json",
-      "use": "@vercel/static-build@29.0.0",
-      "config": {
-        "installCommand": "npm ci --omit=dev",
-        "buildCommand": "npm run build",
-        "distDir": "public"
-      }
-    }
-  ],
-  "rewrites": [
-    { "source": "/api/:path*", "destination": "/api/handler.js" }
-  ]
+  "installCommand": "npm ci --omit=dev",
+  "buildCommand": "node scripts/build-vercel.mjs"
 }
