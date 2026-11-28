@@ -18,6 +18,8 @@ Este histórico registra o problema que motivou cada entrega e seu efeito na apl
 
 **Conferência adicional:** a tentativa com destino `/api` continuou retornando 404 na prévia `7926070`. A entrada foi padronizada como `api/handler.js` (ES module pelo package.json), com destino explícito `/api/handler`, sem alterar as regras da aplicação ou acessar o banco local. Essa entrada precisa ser confirmada pela próxima implantação; as tentativas anteriores não representam login ou persistência aprovados.
 
+**Build da função:** a prévia `2ecfd58` também retornou 404 na API. A configuração passa a declarar builders Node/static-build com versões fixadas, incluindo SQL e o destino da função com extensão, conforme a saída desse builder. Trata-se de configuração de compatibilidade com `builds`; a documentação da Vercel prefere autodetecção/`functions` para novos projetos. A disponibilidade remota precisa ser verificada após o deploy.
+
 ## 2026-11-27 — Web Push e base fictícia reproduzível
 
 **Motivo:** a central interna não entrega avisos com o aplicativo fechado. A demonstração ampla anterior existia apenas na base local e precisava ser reproduzível sem restaurar a importação retirada. O responsável confirmou push genérico na tela bloqueada e avatares ilustrados.

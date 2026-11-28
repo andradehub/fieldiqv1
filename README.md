@@ -616,7 +616,7 @@ A configuração da Vercel está versionada, mas **a implantação em nuvem e o 
 6. Confira permissões e dados de demonstração antes de usar o ambiente publicado.
 7. Depois de publicar, valide login, isolamento de clientes/zonas, triagem, trabalho em equipe, anexos, encerramento e persistência.
 
-A API serverless usa [api/handler.js](api/handler.js), encaminhada pela rota `/api/handler`, preservando os caminhos originais das requisições. Não coloque credenciais em HTML, no repositório ou na saída de build. A publicação do código no GitHub não representa, por si só, implantação da aplicação.
+A API serverless usa [api/handler.js](api/handler.js). A configuração declara explicitamente os builders Node e static-build, com versões fixadas, e encaminha a API para a saída `/api/handler.js`, preservando os caminhos originais. Essa configuração de compatibilidade usa `builds`, em vez da autodetecção que não disponibilizou a API nas prévias verificadas. Não coloque credenciais em HTML, no repositório ou na saída de build. A publicação do código no GitHub não representa, por si só, implantação da aplicação.
 
 ## Solução de problemas
 
