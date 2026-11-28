@@ -21,7 +21,7 @@ Dados já entregues legitimamente ao navegador podem ser lidos por seu usuário.
 | SQL injection | Valores externos são passados como parâmetros (`$1`, `$2` etc.). A tabela de consulta é escolhida de um catálogo fixo, sem aceitar SQL arbitrário ou concatenar nomes livres do usuário. |
 | XSS | Textos externos são escapados para HTML/atributos por `esc()`. Arquivos não são executados como HTML. CSP permite scripts locais, bloqueia script inline e objetos; estilos inline ainda são permitidos para recursos de apresentação. |
 | Origem de escrita | POST/PATCH/DELETE/PUT com cabeçalho Origin externo não autorizado são recusados. Cookie SameSite=Lax complementa essa medida. Não se declara existência de token CSRF dedicado. |
-| Cabeçalhos | CSP, X-Content-Type-Options=nosniff, X-Frame-Options=DENY, Referrer-Policy=same-origin. API usa Cache-Control=no-store. |
+| Cabeçalhos | CSP, X-Content-Type-Options=nosniff, X-Frame-Options=DENY, Referrer-Policy=same-origin no servidor e no vercel.json para páginas estáticas. API usa Cache-Control=no-store, inclusive na indisponibilidade inicial do banco. |
 | Anexos | Autenticação e escopo de zona para lista, conteúdo e download; autorização para alteração, inspeção de tipos/conteúdo e limites de upload. Não há antivírus integrado. |
 | Integridade e histórico | Transações, chaves estrangeiras, restrições no banco, revisão para conflitos de edição e histórico com autoria/horário. Não é um registro externo inviolável: administradores do próprio banco podem alterar dados. |
 | Segredos e dados locais | `.env`, banco `.fieldiq/`, sessões, backups e resultados privados são ignorados pelo Git. A exportação de domínio não é um backup completo. |

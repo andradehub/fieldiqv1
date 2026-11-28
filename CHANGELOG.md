@@ -12,6 +12,12 @@ Este histórico registra o problema que motivou cada entrega e seu efeito na apl
 
 **Inicialização ampliada:** a primeira requisição da prévia `58c217b` alcançou o PostgreSQL, mas excedeu o limite antigo de 60 segundos durante a preparação da demonstração. Limite da função ajustado para 300 segundos, disponível no Fluid Compute, para permitir concluir a transação inicial. Isso não altera o SLA dos chamados; a próxima validação precisa confirmar a conclusão e as requisições seguintes.
 
+### Validação operacional da prévia
+
+**Resultado:** a prévia `b8642d6` passou com PostgreSQL Neon Free. Dados iniciais: 177 chamados e 51 pessoas. Verificados login Administrativo/Supervisor/técnicos/Cliente, zona e campos privados, portal e escrita real. Criado somente um chamado fictício de verificação, #178, incluída Ana Ferreira pela supervisão, iniciado e concluído pelo responsável, com histórico, horários e notificação. Outra zona recebeu 404; nova consulta preservou o encerramento. Interface em 390/1440 px e portal móvel sem erros JavaScript ou transbordamento nos cenários conferidos. 54 arquivos JavaScript e 50 testes de regras/API aprovados. O banco local do usuário não foi modificado nesta etapa.
+
+**Configuração e limites:** chaves VAPID e segredo de rotina preparados somente para Preview, sem segredos no GitHub. Acrescentados à publicação estática os cabeçalhos de segurança já presentes na API, porque a CDN não passa pelo Express. A conferência desses cabeçalhos e da configuração push será feita na próxima prévia. Não há agendador remoto ativo, push físico comprovado, merge ou publicação de produção. Capturas, credenciais de demonstração e dados de testes ficam privados.
+
 **Motivo:** após autorização da equipe na Vercel, os logs da prévia `241e062` confirmaram `ENOENT` ao copiar `node_modules/chart.js/dist/chart.umd.js`. O build precisava instalar suas dependências antes de preparar os recursos locais.
 
 **Alteração:** `vercel.json` passa a declarar `npm ci --omit=dev`, usando o lockfile e incluindo as bibliotecas de interface e servidor em dependências de produção. README e revisão de requisitos registram a causa confirmada, o acesso liberado e a ausência de configuração de banco remoto no projeto.

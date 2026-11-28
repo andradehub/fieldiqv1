@@ -51,14 +51,16 @@ Demonstração ampliada incorporada ao código: instalação nova com 177 chamad
 
 ## O que continua pendente
 
-1. **Ativação real do push:** configurar par VAPID privado e contato responsável no servidor publicado, rotina de envio e permissão nos aparelhos. Verificar entrega, abertura e revogação em Android/iPhone físicos. HTTP por IP local não oferece push móvel; os testes simulados aprovados não substituem essa etapa.
-2. **Publicação e banco remoto:** concluir a validação operacional da prévia Vercel e configurar o agendador externo autenticado. Em 28/11/2026, o acesso à equipe foi confirmado, o build corrigido e a prévia `dfe3a22` atingiu READY. A página respondeu 200, mas a API retornou 404 e seu encaminhamento está sendo corrigido para a rota `/api`. O responsável conectou o Neon Free com `DATABASE_URL`; a demonstração foi configurada somente para Preview na branch de trabalho. Login, persistência, permissões, rotinas e aparelhos físicos ainda exigem validação; READY não comprova esses fluxos.
-3. **Validação física e operacional:** conferir responsividade e permissões em aparelhos reais, persistência/recuperação do banco remoto e rotina de notificações com a aplicação fechada.
+1. **Entrega real de push:** a implementação foi testada com entrega simulada; chaves VAPID e segredo da rotina foram preparados privadamente para a branch de Preview. Ainda é necessário autorizar um aparelho e verificar entrega, abertura e revogação em Android/iPhone físicos. HTTP por IP local não oferece push móvel.
+2. **Agendamento e produção:** a prévia HTTPS com PostgreSQL Neon Free passou na validação operacional de 28/11/2026. Ainda faltam agendamento recorrente independente de navegador e publicação/configuração definitiva de produção. Código na branch, prévia testada e produção são estados distintos. Não foi contratado plano pago nem feito merge na main.
+3. **Validação física e recuperação:** conferir responsividade e permissões em aparelhos reais e validar restauração de backup no PostgreSQL remoto. O banco remoto já demonstrou escrita/leitura e preservação do chamado de teste após novas consultas; isso não substitui teste de recuperação.
+
+Na prévia `b8642d6`, o teste completo encontrou inicialmente 177 chamados e 51 pessoas, confirmou login de Administrativo, supervisão, técnicos de zonas diferentes e Cliente, criou o chamado fictício #178, incluiu Ana Ferreira pela supervisão, iniciou/concluiu o atendimento com o responsável, conferiu histórico e notificação da participante e recusou acesso por outra zona. Requisições posteriores preservaram o encerramento. Dashboard e central foram abertos em 390/1440 px e o portal no celular, sem erros JavaScript ou rolagem horizontal nos cenários executados. Relatório e capturas permanecem privados.
 
 ## Limites da verificação e etapas externas
 
 - As verificações móveis usam emulação de tamanho/toque e o motor WebKit. Revisão em iPhone e tablet físicos ainda não foi executada pelo agente.
-- Aplicação publicada em HTTPS, PostgreSQL remoto de produção e push em aparelho físico ainda precisam de configuração e validação próprias. A branch no GitHub não é uma implantação.
+- A prévia HTTPS e o PostgreSQL remoto foram verificados; produção, recuperação de backup e push físico ainda precisam de validações próprias. A branch no GitHub não substitui a conferência de cada implantação.
 - A avaliação quantitativa da identificação de recorrências usa exemplos fictícios; não foi realizado estudo de campo que comprove redução de custos, falhas ou tempo de diagnóstico. Esses ganhos permanecem objetivos a avaliar no TCC.
 - Medidas técnicas implementadas e documentadas não representam certificação LGPD. Política de retenção, finalidade/base legal, atendimento aos titulares e governança da organização dependem do contexto de implantação.
 - Apresentações permanecem para a etapa futura solicitada pelo responsável.

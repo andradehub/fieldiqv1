@@ -606,7 +606,7 @@ Capturas e relatórios são gerados em `test-results/redesign`, `test-results/op
 
 ## Publicação
 
-A configuração da Vercel está versionada, mas **a implantação em nuvem e o banco remoto ainda precisam ser configurados e validados**.
+A prévia HTTPS da branch de trabalho foi validada em 28/11/2026 com PostgreSQL Neon Free: login, perfis/zonas, portal, criação de chamado, inclusão de participante, atendimento, conclusão, histórico, notificações e persistência. O chamado fictício de verificação #178 permanece encerrado. Produção, agendamento remoto e entrega push em aparelho físico são etapas distintas. Consulte a [revisão dos requisitos](docs/REVISAO-DE-REQUISITOS.md).
 
 1. Importe a versão/branch do repositório que deseja publicar. Em Settings → Build and Deployment → Root Directory, use a **raiz**, deixando o campo vazio. A subpasta antiga `fieldiqarchives` não contém a entrada atual da API; selecioná-la pode servir a página e deixar a API em 404. Essa configuração pertence ao painel, não ao vercel.json.
 2. Selecione framework Other. `npm run build` gera `public/`; a entrada Node de `api/` é incluída pela plataforma.
