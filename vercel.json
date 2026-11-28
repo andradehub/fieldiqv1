@@ -9,6 +9,6 @@
     }
   },
   "rewrites": [
-    { "source": "/api/:path*", "destination": "/api/index.mjs" }
+    { "source": "/api/:path*", "destination": "/api" }
   ]
 }

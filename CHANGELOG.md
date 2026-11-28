@@ -10,6 +10,12 @@ Este histórico registra o problema que motivou cada entrega e seu efeito na apl
 
 **Verificação:** instalação limpa em pasta isolada, 97 pacotes de produção instalados, auditoria sem vulnerabilidades e `npm run build` aprovado sem reutilizar `node_modules` da aplicação. A operação com banco remoto e push real depende das etapas descritas na revisão de requisitos; a correção do build não equivale à aplicação publicada e validada.
 
+### Encaminhamento da API e conexão do banco
+
+**Motivo:** a prévia `dfe3a22` atingiu READY e serviu a página com 200, mas `/api/config` e as tentativas de acesso à entrada retornaram 404. O destino da regra usava o caminho de código `/api/index.mjs`.
+
+**Alteração:** encaminhar para a rota `/api` da entrada compartilhada. O responsável conectou Neon no plano Free, com `DATABASE_URL` privada; demonstração e senha gerada foram configuradas somente na branch de Preview, sem preencher produção. Credenciais permanecem fora do GitHub. A validação completa da prévia continua em andamento e será registrada após a confirmação do servidor e banco.
+
 ## 2026-11-27 — Web Push e base fictícia reproduzível
 
 **Motivo:** a central interna não entrega avisos com o aplicativo fechado. A demonstração ampla anterior existia apenas na base local e precisava ser reproduzível sem restaurar a importação retirada. O responsável confirmou push genérico na tela bloqueada e avatares ilustrados.

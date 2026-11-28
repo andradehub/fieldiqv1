@@ -610,12 +610,13 @@ A configuração da Vercel está versionada, mas **a implantação em nuvem e o 
 2. Selecione framework Other. `npm run build` gera `public/`.
    A configuração versionada executa `npm ci --omit=dev` antes do build, usando o lockfile. Chart.js, Lucide e Inter são dependências de produção e precisam estar instaladas para copiar os recursos locais. O comando explícito evita que uma configuração anterior do painel pule essa instalação.
 3. Configure `DATABASE_URL` de um PostgreSQL persistente acessível ao servidor, com TLS/certificados válidos e conexão recomendada pelo provedor.
+   Na integração Neon, o prefixo `DATABASE` gera `DATABASE_URL`. Separe o banco de Preview do ambiente de produção. As variáveis `DEMO_MODE`/`DEMO_PASSWORD` da demonstração devem ficar restritas ao ambiente/branch destinado aos testes.
 4. Não use o disco efêmero de uma função serverless como armazenamento PGlite.
 5. Para demonstração, configure `DEMO_MODE=1` e uma `DEMO_PASSWORD` própria. Para base sem preenchimento fictício, use `DEMO_MODE=0` e provisione o primeiro Administrativo no mesmo banco.
 6. Confira permissões e dados de demonstração antes de usar o ambiente publicado.
 7. Depois de publicar, valide login, isolamento de clientes/zonas, triagem, trabalho em equipe, anexos, encerramento e persistência.
 
-A API serverless usa [api/index.mjs](api/index.mjs). Não coloque credenciais em HTML, no repositório ou na saída de build. A publicação do código no GitHub não representa, por si só, implantação da aplicação.
+A API serverless usa [api/index.mjs](api/index.mjs), encaminhada pela rota `/api`, preservando os caminhos originais das requisições. Não coloque credenciais em HTML, no repositório ou na saída de build. A publicação do código no GitHub não representa, por si só, implantação da aplicação.
 
 ## Solução de problemas
 
