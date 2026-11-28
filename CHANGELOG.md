@@ -10,6 +10,8 @@ Este histórico registra o problema que motivou cada entrega e seu efeito na apl
 
 **Compatibilidade PostgreSQL/pooler:** o log remoto confirmou `08P01`. O adaptador enviava `search_path` como opção de abertura; a documentação do [Neon](https://neon.com/docs/connect/connection-pooling) descreve a restrição e orienta `SET LOCAL` dentro da transação. O adaptador remoto agora abre transação para consultas e operações agrupadas, define o schema localmente e garante commit/rollback/liberação; descarta a conexão se rollback falhar. Migrações preservadas, com ajuste do SET durante execução remota, sem reescrever arquivos SQL já aplicados. Três testes adicionais verificam concorrência, parâmetros, rollback e descarte. A validação do banco publicado será registrada após a próxima prévia.
 
+**Inicialização ampliada:** a primeira requisição da prévia `58c217b` alcançou o PostgreSQL, mas excedeu o limite antigo de 60 segundos durante a preparação da demonstração. Limite da função ajustado para 300 segundos, disponível no Fluid Compute, para permitir concluir a transação inicial. Isso não altera o SLA dos chamados; a próxima validação precisa confirmar a conclusão e as requisições seguintes.
+
 **Motivo:** após autorização da equipe na Vercel, os logs da prévia `241e062` confirmaram `ENOENT` ao copiar `node_modules/chart.js/dist/chart.umd.js`. O build precisava instalar suas dependências antes de preparar os recursos locais.
 
 **Alteração:** `vercel.json` passa a declarar `npm ci --omit=dev`, usando o lockfile e incluindo as bibliotecas de interface e servidor em dependências de produção. README e revisão de requisitos registram a causa confirmada, o acesso liberado e a ausência de configuração de banco remoto no projeto.

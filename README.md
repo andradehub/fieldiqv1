@@ -618,7 +618,7 @@ A configuração da Vercel está versionada, mas **a implantação em nuvem e o 
 6. Confira permissões e dados de demonstração antes de usar o ambiente publicado.
 7. Depois de publicar, valide login, isolamento de clientes/zonas, triagem, trabalho em equipe, anexos, encerramento e persistência.
 
-A API serverless usa [api/handler.js](api/handler.js), com a regra de encaminhamento para `/api/handler`, inclusão dos arquivos SQL e limite de 60 segundos. Não coloque credenciais no frontend ou no repositório. Publicar código não comprova a operação do banco remoto.
+A API serverless usa [api/handler.js](api/handler.js), com encaminhamento para `/api/handler`, inclusão dos arquivos SQL e limite de 300 segundos. A primeira criação da demonstração remota executa migrações e preenchimento em transação e pode demorar mais que as requisições normais. Não coloque credenciais no frontend ou no repositório. Publicar código não comprova a operação do banco remoto.
 
 ## Solução de problemas
 
