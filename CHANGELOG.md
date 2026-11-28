@@ -16,6 +16,8 @@ Este histórico registra o problema que motivou cada entrega e seu efeito na apl
 
 **Alteração:** encaminhar para a rota `/api` da entrada compartilhada. O responsável conectou Neon no plano Free, com `DATABASE_URL` privada; demonstração e senha gerada foram configuradas somente na branch de Preview, sem preencher produção. Credenciais permanecem fora do GitHub. A validação completa da prévia continua em andamento e será registrada após a confirmação do servidor e banco.
 
+**Conferência adicional:** a tentativa com destino `/api` continuou retornando 404 na prévia `7926070`. A entrada foi padronizada como `api/handler.js` (ES module pelo package.json), com destino explícito `/api/handler`, sem alterar as regras da aplicação ou acessar o banco local. Essa entrada precisa ser confirmada pela próxima implantação; as tentativas anteriores não representam login ou persistência aprovados.
+
 ## 2026-11-27 — Web Push e base fictícia reproduzível
 
 **Motivo:** a central interna não entrega avisos com o aplicativo fechado. A demonstração ampla anterior existia apenas na base local e precisava ser reproduzível sem restaurar a importação retirada. O responsável confirmou push genérico na tela bloqueada e avatares ilustrados.

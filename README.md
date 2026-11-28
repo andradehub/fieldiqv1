@@ -467,7 +467,7 @@ Bibliotecas principais: Express, PGlite, `pg`, Chart.js, Lucide e Inter local. V
 ```text
 fieldiqv1/
 ├── server/                     API, autenticação, banco e regras de domínio
-├── api/index.mjs                Entrada para execução serverless
+├── api/handler.js               Entrada para execução serverless
 ├── database/                   Migrações SQL 001 a 009
 ├── fieldiqarchives/public/
 │   ├── index.html              Área interna
@@ -616,7 +616,7 @@ A configuração da Vercel está versionada, mas **a implantação em nuvem e o 
 6. Confira permissões e dados de demonstração antes de usar o ambiente publicado.
 7. Depois de publicar, valide login, isolamento de clientes/zonas, triagem, trabalho em equipe, anexos, encerramento e persistência.
 
-A API serverless usa [api/index.mjs](api/index.mjs), encaminhada pela rota `/api`, preservando os caminhos originais das requisições. Não coloque credenciais em HTML, no repositório ou na saída de build. A publicação do código no GitHub não representa, por si só, implantação da aplicação.
+A API serverless usa [api/handler.js](api/handler.js), encaminhada pela rota `/api/handler`, preservando os caminhos originais das requisições. Não coloque credenciais em HTML, no repositório ou na saída de build. A publicação do código no GitHub não representa, por si só, implantação da aplicação.
 
 ## Solução de problemas
 

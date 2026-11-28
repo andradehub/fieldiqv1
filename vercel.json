@@ -3,12 +3,12 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "functions": {
-    "api/index.mjs": {
+    "api/handler.js": {
       "maxDuration": 60,
       "includeFiles": "database/**"
     }
   },
   "rewrites": [
-    { "source": "/api/:path*", "destination": "/api" }
+    { "source": "/api/:path*", "destination": "/api/handler" }
   ]
 }
