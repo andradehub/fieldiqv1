@@ -52,7 +52,7 @@ Demonstração ampliada incorporada ao código: instalação nova com 177 chamad
 ## O que continua pendente
 
 1. **Ativação real do push:** configurar par VAPID privado e contato responsável no servidor publicado, rotina de envio e permissão nos aparelhos. Verificar entrega, abertura e revogação em Android/iPhone físicos. HTTP por IP local não oferece push móvel; os testes simulados aprovados não substituem essa etapa.
-2. **Publicação e banco remoto:** resolver a falha da prévia Vercel, validar PostgreSQL persistente com TLS e configurar o agendador externo autenticado. A falha do commit `af36bb0` foi confirmada pelo status do GitHub, mas a causa exige logs autenticados. A integração Vercel foi localizada e sua instalação/autorização solicitada ao responsável; ainda não há acesso confirmado. Não houve implantação externa validada.
+2. **Publicação e banco remoto:** validar a prévia Vercel, conectar PostgreSQL persistente com TLS e configurar o agendador externo autenticado. Em 28/11/2026, o acesso à equipe Vercel foi confirmado. Os logs da prévia do commit `241e062` mostraram falta de `node_modules/chart.js/dist/chart.umd.js` no build; o projeto não tinha variáveis de ambiente nem integrações de banco. A instalação explícita `npm ci --omit=dev` foi acrescentada à configuração e validada em uma pasta limpa. Conexão do PostgreSQL remoto e validação operacional externa continuam pendentes.
 3. **Validação física e operacional:** conferir responsividade e permissões em aparelhos reais, persistência/recuperação do banco remoto e rotina de notificações com a aplicação fechada.
 
 ## Limites da verificação e etapas externas

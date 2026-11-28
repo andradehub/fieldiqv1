@@ -608,6 +608,7 @@ A configuração da Vercel está versionada, mas **a implantação em nuvem e o 
 
 1. Importe a versão/branch do repositório que deseja publicar, usando a **raiz** como diretório do projeto.
 2. Selecione framework Other. `npm run build` gera `public/`.
+   A configuração versionada executa `npm ci --omit=dev` antes do build, usando o lockfile. Chart.js, Lucide e Inter são dependências de produção e precisam estar instaladas para copiar os recursos locais. O comando explícito evita que uma configuração anterior do painel pule essa instalação.
 3. Configure `DATABASE_URL` de um PostgreSQL persistente acessível ao servidor, com TLS/certificados válidos e conexão recomendada pelo provedor.
 4. Não use o disco efêmero de uma função serverless como armazenamento PGlite.
 5. Para demonstração, configure `DEMO_MODE=1` e uma `DEMO_PASSWORD` própria. Para base sem preenchimento fictício, use `DEMO_MODE=0` e provisione o primeiro Administrativo no mesmo banco.

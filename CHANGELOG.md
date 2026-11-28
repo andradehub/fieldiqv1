@@ -2,6 +2,14 @@
 
 Este histórico registra o problema que motivou cada entrega e seu efeito na aplicação. Os commits publicados mantêm seus identificadores; as explicações abaixo complementam suas mensagens.
 
+## 2026-11-28 — instalação reproduzível no build da Vercel
+
+**Motivo:** após autorização da equipe na Vercel, os logs da prévia `241e062` confirmaram `ENOENT` ao copiar `node_modules/chart.js/dist/chart.umd.js`. O build precisava instalar suas dependências antes de preparar os recursos locais.
+
+**Alteração:** `vercel.json` passa a declarar `npm ci --omit=dev`, usando o lockfile e incluindo as bibliotecas de interface e servidor em dependências de produção. README e revisão de requisitos registram a causa confirmada, o acesso liberado e a ausência de configuração de banco remoto no projeto.
+
+**Verificação:** instalação limpa em pasta isolada, 97 pacotes de produção instalados, auditoria sem vulnerabilidades e `npm run build` aprovado sem reutilizar `node_modules` da aplicação. A operação com banco remoto e push real depende das etapas descritas na revisão de requisitos; a correção do build não equivale à aplicação publicada e validada.
+
 ## 2026-11-27 — Web Push e base fictícia reproduzível
 
 **Motivo:** a central interna não entrega avisos com o aplicativo fechado. A demonstração ampla anterior existia apenas na base local e precisava ser reproduzível sem restaurar a importação retirada. O responsável confirmou push genérico na tela bloqueada e avatares ilustrados.
