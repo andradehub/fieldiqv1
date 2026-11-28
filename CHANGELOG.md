@@ -4,6 +4,8 @@ Este histórico registra o problema que motivou cada entrega e seu efeito na apl
 
 ## 2026-11-28 — instalação reproduzível no build da Vercel
 
+**Causa de configuração confirmada ao final:** o projeto Vercel estava usando a raiz antiga `fieldiqarchives`. O erro da tentativa com comando Node explícito revelou `/vercel/path0/fieldiqarchives/scripts/build-vercel.mjs`. O npm anterior conseguia localizar o package.json da pasta superior e gerar a página, enquanto as entradas da API ficavam fora da raiz examinada. Root Directory foi corrigido para a raiz do repositório. A configuração final volta a `functions`/`api/handler.js`, sem builders legados ou script especial de empacotamento. As tentativas abaixo ficam registradas como diagnóstico, não como arquitetura final. A nova prévia verificará o funcionamento completo.
+
 **Motivo:** após autorização da equipe na Vercel, os logs da prévia `241e062` confirmaram `ENOENT` ao copiar `node_modules/chart.js/dist/chart.umd.js`. O build precisava instalar suas dependências antes de preparar os recursos locais.
 
 **Alteração:** `vercel.json` passa a declarar `npm ci --omit=dev`, usando o lockfile e incluindo as bibliotecas de interface e servidor em dependências de produção. README e revisão de requisitos registram a causa confirmada, o acesso liberado e a ausência de configuração de banco remoto no projeto.

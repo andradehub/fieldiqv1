@@ -1,5 +1,5 @@
-import { createDatabase } from './db.mjs';
-import { createApp } from './app.mjs';
+import { createDatabase } from '../server/db.mjs';
+import { createApp } from '../server/app.mjs';
 let application;
 export default async function handler(req,res){
   if(!application)application=createDatabase().then(createApp).catch(error=>{application=undefined;throw error;});
