@@ -51,11 +51,13 @@ Demonstração ampliada incorporada ao código: instalação nova com 177 chamad
 
 ## O que continua pendente
 
-1. **Entrega real de push:** a implementação foi testada com entrega simulada; chaves VAPID e segredo da rotina foram preparados privadamente para a branch de Preview. Ainda é necessário autorizar um aparelho e verificar entrega, abertura e revogação em Android/iPhone físicos. HTTP por IP local não oferece push móvel.
+1. **Entrega real de push:** servidor configurado na branch de Preview, preferências disponíveis e rotina autenticada verificados em HTTPS. A avaliação de SLA criou 94 avisos e as repetições sem novos eventos criaram zero; o envio push retornou zero porque não havia dispositivo inscrito. Ainda é necessário autorizar um aparelho e verificar entrega, abertura e revogação. O responsável escolheu iPhone para o primeiro teste físico. HTTP por IP local não oferece push móvel.
 2. **Agendamento e produção:** a prévia HTTPS com PostgreSQL Neon Free passou na validação operacional de 28/11/2026. Ainda faltam agendamento recorrente independente de navegador e publicação/configuração definitiva de produção. Código na branch, prévia testada e produção são estados distintos. Não foi contratado plano pago nem feito merge na main.
 3. **Validação física e recuperação:** conferir responsividade e permissões em aparelhos reais e validar restauração de backup no PostgreSQL remoto. O banco remoto já demonstrou escrita/leitura e preservação do chamado de teste após novas consultas; isso não substitui teste de recuperação.
 
 Na prévia `b8642d6`, o teste completo encontrou inicialmente 177 chamados e 51 pessoas, confirmou login de Administrativo, supervisão, técnicos de zonas diferentes e Cliente, criou o chamado fictício #178, incluiu Ana Ferreira pela supervisão, iniciou/concluiu o atendimento com o responsável, conferiu histórico e notificação da participante e recusou acesso por outra zona. Requisições posteriores preservaram o encerramento. Dashboard e central foram abertos em 390/1440 px e o portal no celular, sem erros JavaScript ou rolagem horizontal nos cenários executados. Relatório e capturas permanecem privados.
+
+A prévia `f4e3d3e` confirmou os 178 registros após novo deploy, configuração push, controle da rotina, deduplicação, cabeçalhos de segurança e bloqueio efetivo de script inline. Dois contextos independentes de navegador em 390/1440 px passaram nas verificações axe. Acesso de teste à prévia usou autorização temporária, sem publicar seu token. O código e a documentação permanecem na branch; não houve merge ou promoção a produção.
 
 ## Limites da verificação e etapas externas
 

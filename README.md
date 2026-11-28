@@ -601,6 +601,8 @@ Cobertura registrada: dez áreas internas e perfil detalhado em larguras de 320,
 
 Nesta revisão passaram 14 verificações axe gerais, 18 de cadastro/imagens/portal, 16 operacionais, 29 de tabelas/equipes, 5 da central, 2 de push e 2 da demonstração, sem violações nos cenários avaliados. Isso não substitui uso em aparelho físico nem certificação integral de acessibilidade. Resultados históricos permanecem no CHANGELOG.
 
+Na prévia HTTPS com Neon, duas verificações axe adicionais em 390/1440 px passaram; também foram conferidos cabeçalhos estáticos, bloqueio de script inline, preferências de push e execução autenticada da rotina. A rotina criou 94 avisos na primeira avaliação e zero nas repetições sem novos eventos. Nenhum dispositivo estava inscrito nesses testes; não houve envio push a um provedor real.
+
 
 Capturas e relatórios são gerados em `test-results/redesign`, `test-results/operations` e `test-results/followups`, fora do Git. A interface móvel usa cartões, cinco chamados por página, navegação inferior, filtros completos em grade e abas reorganizadas. No computador, são dez chamados por página.
 

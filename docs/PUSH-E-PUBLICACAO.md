@@ -1,6 +1,6 @@
 # Web Push: configuração e validação
 
-O código de inscrição, envio e recebimento está implementado. Os testes usam bancos isolados e entrega simulada; ainda não houve entrega verificada em aparelho físico. A central pelo sino funciona independentemente da ativação push.
+O código de inscrição, envio e recebimento está implementado. Em 28/11/2026, a prévia HTTPS com Neon confirmou configuração VAPID, preferências de ativação no perfil e execução autenticada da rotina. A avaliação inicial criou 94 notificações de SLA e as repetições sem novos eventos criaram zero. Sem dispositivos inscritos, não houve envio ao provedor. Testes de entrega continuam simulados; ainda não houve recepção verificada em aparelho físico. A central pelo sino funciona independentemente da ativação push.
 
 ## Servidor
 
@@ -37,7 +37,7 @@ Só eventos novos após ativação entram na fila. Ações próprias não produz
 
 `npm test` verifica propriedade da inscrição, isolamento, privacidade, criptografia do transporte, filas, retentativas, expiração e revogação de credenciais. `node test/browser-push.mjs` usa service worker real e simula permissão, inscrição e entrega: testa ativação por clique, vínculo, conteúdo genérico, abertura autorizada, preservação de formulário e logout. Não contata o provedor de push.
 
-Ainda precisam ser verificados no ambiente publicado: banco remoto, agendamento recorrente, envio pelo provedor real e recepção/abertura em Android e iPhone físicos, inclusive depois do logout e da troca de conta.
+Banco remoto, escrita/leitura, perfis e preferências foram verificados na prévia. Ainda precisam de validação: agendamento recorrente, ambiente definitivo de produção, envio pelo provedor real e recepção/abertura em Android e iPhone físicos, inclusive depois do logout e da troca de conta. O primeiro aparelho indicado pelo responsável é iPhone: Safari → Adicionar à Tela de Início → abrir pelo ícone → permitir avisos no perfil. A prévia mantém proteção de acesso da Vercel.
 
 ## Referências
 
