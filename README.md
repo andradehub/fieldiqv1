@@ -340,6 +340,8 @@ O diretório local deve ser aberto por um processo por vez. A trava `.fieldiq/da
 
 Configure `DATABASE_URL` para usar o adaptador `pg`. O mesmo esquema é aplicado dentro de `fieldiq`. Pode ser um PostgreSQL próprio ou hospedado; não há dependência do SDK/Auth do Supabase.
 
+No adaptador remoto, cada consulta isolada e cada conjunto de operações usam transação com `SET LOCAL search_path TO fieldiq, public`. Isso mantém o schema na mesma conexão durante a operação e permite o uso de poolers em modo transação, como o Neon, sem enviar `search_path` como parâmetro de abertura não suportado. Falhas executam rollback; conexões cujo rollback falhou são descartadas.
+
 O [compose.yaml](compose.yaml) oferece PostgreSQL 17 com volume persistente e porta restrita ao próprio computador:
 
 ```powershell
@@ -574,7 +576,7 @@ npm test
 npm run build
 ```
 
-A revisão atual inclui **53 arquivos JavaScript e 47 testes automatizados**, além do build. Cobrem autenticação, autorização, operação, métricas, persistência, retirada da importação, notificações, push e demonstração ampliada. O transporte push é cifrado pela biblioteca real e inspecionado com rede simulada; não comprova entrega física em celular.
+A revisão atual inclui **54 arquivos JavaScript e 50 testes automatizados**, além do build. Cobrem autenticação, autorização, operação, métricas, persistência, retirada da importação, notificações, push, demonstração ampliada e transações no adaptador remoto. O transporte push é cifrado pela biblioteca real e inspecionado com rede simulada; não comprova entrega física em celular.
 
 ### Interface
 

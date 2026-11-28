@@ -1,4 +1,5 @@
 import {seedDemoExtra} from './demo-extra.mjs';
+import {createPostgresAdapter} from './postgres.mjs';
 import { readFile, mkdir, open, unlink } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -18,22 +19,9 @@ export async function createDatabase(options = {}) {
   let adapter;
   if (url) {
     const { Pool } = await import('pg');
-    const pool = new Pool({ connectionString: url, max: 3, options: '-c search_path=fieldiq,public' });
-    adapter = {
-      kind: 'PostgreSQL remoto',
-      query: (text, params = []) => pool.query(text, params),
-      transaction: async callback => {
-        const client = await pool.connect();
-        try {
-          await client.query('BEGIN');
-          const result = await callback({ query: (text, params = []) => client.query(text, params) });
-          await client.query('COMMIT');
-          return result;
-        } catch (error) { await client.query('ROLLBACK'); throw error; }
-        finally { client.release(); }
-      },
-      close: () => pool.end()
-    };
+    const pool = new Pool({ connectionString: url, max: 3, connectionTimeoutMillis: 10000 });
+    pool.on('error',()=>console.error('Falha em conexão ociosa PostgreSQL.'));
+    adapter = createPostgresAdapter(pool);
   } else {
     const { PGlite } = await import('@electric-sql/pglite');
     const dataDir = options.dataDir ?? process.env.FIELDIQ_DATA_DIR ?? path.join(projectRoot, '.fieldiq', 'data');
@@ -68,11 +56,11 @@ export async function createDatabase(options = {}) {
     await adapter.transaction(async tx => {
       if (url) await tx.query('SELECT pg_advisory_xact_lock(1729001)');
       await tx.query('CREATE SCHEMA IF NOT EXISTS fieldiq');
-      await tx.query('SET search_path TO fieldiq, public');
+      await tx.query('SET LOCAL search_path TO fieldiq, public');
       await tx.query('CREATE TABLE IF NOT EXISTS schema_migrations (nome text PRIMARY KEY, aplicada_em timestamptz NOT NULL DEFAULT now())');
       for (const migration of migrations) {
         if ((await tx.query('SELECT nome FROM schema_migrations WHERE nome=$1',[migration.name])).rows.length) continue;
-        for (const statement of migration.sql.replace(/--[^\n]*/g,'').split(';').map(s=>s.trim()).filter(Boolean)) await tx.query(statement);
+        for (const statement of migration.sql.replace(/--[^\n]*/g,'').split(';').map(s=>s.trim()).filter(Boolean)) await tx.query(url?statement.replace(/^SET search_path TO /i,'SET LOCAL search_path TO '):statement);
         await tx.query('INSERT INTO schema_migrations(nome) VALUES ($1)',[migration.name]);
       }
       const count = await tx.query('SELECT count(*)::int AS n FROM pessoas');
