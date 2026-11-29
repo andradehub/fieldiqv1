@@ -1,6 +1,6 @@
 # Revisão dos pedidos do FieldIQ
 
-Revisão atualizada em 27/11/2026. Esta lista compara os pedidos da conversa com a implementação e os testes da branch `codex/banco-e-recorrencias`. A existência de código parcial ou de uma dependência instalada não conta como funcionalidade entregue. Publicar a branch, integrar à `main` e disponibilizar um endereço HTTPS são etapas diferentes.
+Revisão atualizada em 28/11/2026. Esta lista compara os pedidos da conversa com a implementação e os testes da branch `codex/banco-e-recorrencias`. A existência de código parcial ou de uma dependência instalada não conta como funcionalidade entregue. Publicar a branch, integrar à `main` e disponibilizar um endereço HTTPS são etapas diferentes.
 
 ## Problemas corrigidos nesta revisão
 
@@ -50,6 +50,8 @@ Web Push implementado: service worker, manifesto/ícones, ativação voluntária
 Demonstração ampliada incorporada ao código: instalação nova com 177 chamados, 51 contas, avatares ilustrados e contatos fictícios, em dez zonas. Ampliação explícita/idempotente para bases anteriores, sem restaurar importação. [Dados de demonstração](DADOS-DEMONSTRACAO.md).
 
 ## O que continua pendente
+
+**Acesso para avaliadores entregue:** [equipe](https://fieldiq-tcc.vercel.app) e [cliente](https://fieldiq-tcc.vercel.app/cliente.html) usam endereço curto gratuito, sem exigir conta da Vercel. A exceção de proteção vale somente para esse alias. Técnico da Barra e cliente têm senhas individuais, fornecidas em arquivo privado, sem compartilhar a senha administrativa. Sessões anônimas e logadas, isolamento e interface móvel foram conferidos. A demonstração pública continua sendo uma prévia da branch com base fictícia; não equivale à implantação definitiva de produção.
 
 1. **Entrega real de push:** servidor configurado na branch de Preview, preferências disponíveis e rotina autenticada verificados em HTTPS. A avaliação de SLA criou 94 avisos e as repetições sem novos eventos criaram zero; o envio push retornou zero porque não havia dispositivo inscrito. Ainda é necessário autorizar um aparelho e verificar entrega, abertura e revogação. O responsável escolheu iPhone para o primeiro teste físico. HTTP por IP local não oferece push móvel.
 2. **Agendamento e produção:** a prévia HTTPS com PostgreSQL Neon Free passou na validação operacional de 28/11/2026. Ainda faltam agendamento recorrente independente de navegador e publicação/configuração definitiva de produção. Código na branch, prévia testada e produção são estados distintos. Não foi contratado plano pago nem feito merge na main.

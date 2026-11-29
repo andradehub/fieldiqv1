@@ -4,7 +4,9 @@ Aplicação web para registrar problemas em elevadores, organizar técnicos por 
 
 O projeto usa PostgreSQL persistente, API Node.js / Express e interface HTML, CSS e JavaScript. A experiência prioriza celulares, preservando o uso em tablet e computador.
 
-**Versão funcional atual:** [branch codex/banco-e-recorrencias](https://github.com/andradehub/fieldiqv1/tree/codex/banco-e-recorrencias). Consulte as [alterações em relação à main](https://github.com/andradehub/fieldiqv1/compare/main...codex/banco-e-recorrencias). A main ainda não contém todas as alterações desta etapa. Publicar esta branch não atualiza automaticamente a aplicação hospedada.
+**Versão funcional atual:** [branch codex/banco-e-recorrencias](https://github.com/andradehub/fieldiqv1/tree/codex/banco-e-recorrencias). Consulte as [alterações em relação à main](https://github.com/andradehub/fieldiqv1/compare/main...codex/banco-e-recorrencias). A main ainda não contém todas as alterações desta etapa. O endereço de demonstração abaixo acompanha esta branch na Vercel; confira o resultado do deploy após cada push.
+
+**Demonstração HTTPS:** [FieldIQ — equipe](https://fieldiq-tcc.vercel.app) e [portal do cliente](https://fieldiq-tcc.vercel.app/cliente.html). Não exige conta da Vercel; exige autenticação no próprio FieldIQ. É uma base fictícia compartilhada para avaliação, sem dados reais, distinta da implantação definitiva de produção.
 
 ## Sumário
 
@@ -607,6 +609,16 @@ Na prévia HTTPS com Neon, duas verificações axe adicionais em 390/1440 px pas
 Capturas e relatórios são gerados em `test-results/redesign`, `test-results/operations` e `test-results/followups`, fora do Git. A interface móvel usa cartões, cinco chamados por página, navegação inferior, filtros completos em grade e abas reorganizadas. No computador, são dez chamados por página.
 
 ## Publicação
+
+### Endereço compartilhável de demonstração
+
+O subdomínio gratuito `fieldiq-tcc.vercel.app` está vinculado à branch `codex/banco-e-recorrencias`. Na Vercel, a exceção de Deployment Protection foi aplicada somente a esse alias; as demais prévias continuam sujeitas à proteção do projeto. A atribuição de domínio e a exceção são configurações da plataforma, não do `vercel.json`. Um novo projeto precisa configurar esses itens novamente. Não foi adquirido domínio próprio.
+
+As contas fictícias `tecnico.capital` (Carlos Mendes, Zona 04 — Barra da Tijuca) e `cliente.barra` receberam senhas individuais no banco remoto, diferentes da senha do Administrativo e da senha inicial da demonstração. As senhas são entregues ao responsável em arquivo privado; não ficam no repositório. A rotação preserva chamados e vínculos e revoga sessões/inscrições push anteriores dessas duas contas. Esse provisionamento remoto não altera as senhas da instalação local.
+
+Verificação: sessões novas, sem cookie de bypass da Vercel, abriram os dois endereços com HTTP 200; a API sem sessão continuou respondendo 401. Login, isolamento da zona/locais, recusa de acesso administrativo e interface em 390 px foram conferidos. Senhas dos dois perfis foram recusadas no login Administrativo. Após mudanças de alias ou deploy, repita o acesso em janela privativa para conferir que o domínio público continua atribuído e acessível.
+
+Para testes de push no iPhone, adicione **esse endereço curto** à Tela de Início pelo Safari e ative as notificações em Meu perfil. Instalações/inscrições feitas em outro hostname não são transferidas automaticamente. A validação de entrega física e o agendamento remoto continuam pendentes.
 
 A prévia HTTPS da branch de trabalho foi validada em 28/11/2026 com PostgreSQL Neon Free: login, perfis/zonas, portal, criação de chamado, inclusão de participante, atendimento, conclusão, histórico, notificações e persistência. O chamado fictício de verificação #178 permanece encerrado. Produção, agendamento remoto e entrega push em aparelho físico são etapas distintas. Consulte a [revisão dos requisitos](docs/REVISAO-DE-REQUISITOS.md).
 

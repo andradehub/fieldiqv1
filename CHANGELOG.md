@@ -2,6 +2,14 @@
 
 Este histórico registra o problema que motivou cada entrega e seu efeito na aplicação. Os commits publicados mantêm seus identificadores; as explicações abaixo complementam suas mensagens.
 
+## 2026-11-28 — endereço de avaliação sem login da Vercel
+
+**Motivo:** o endereço longo da branch dificultava o compartilhamento e a proteção da Vercel impedia técnicos e clientes sem conta da plataforma de avaliar o FieldIQ.
+
+**Alteração:** criado `fieldiq-tcc.vercel.app`, gratuito, vinculado à branch de trabalho e à prévia validada. Exceção pública restrita a esse alias, preservando a proteção das outras prévias e o login/permissões do FieldIQ. Técnico da Barra e cliente receberam senhas individuais no banco remoto, distintas do Administrativo; arquivo de compartilhamento permanece privado. Documentado que a configuração pertence à plataforma e que o iPhone deve instalar o aplicativo pelo novo hostname.
+
+**Verificação:** navegador novo sem bypass abriu área interna e portal com 200; API sem sessão retornou 401. Ambos os logins individuais passaram, com zona/locais vinculados e acesso administrativo recusado; suas senhas não autenticam o Administrativo. Interface móvel em 390 px sem transbordamento ou erros JavaScript nos cenários conferidos. Não houve compra de domínio, alteração do banco local, merge, promoção a produção ou validação de push físico.
+
 ## 2026-11-28 — instalação reproduzível no build da Vercel
 
 **Causa de configuração confirmada ao final:** o projeto Vercel estava usando a raiz antiga `fieldiqarchives`. O erro da tentativa com comando Node explícito revelou `/vercel/path0/fieldiqarchives/scripts/build-vercel.mjs`. O npm anterior conseguia localizar o package.json da pasta superior e gerar a página, enquanto as entradas da API ficavam fora da raiz examinada. Root Directory foi corrigido para a raiz do repositório. A configuração final volta a `functions`/`api/handler.js`, sem builders legados ou script especial de empacotamento. As tentativas abaixo ficam registradas como diagnóstico, não como arquitetura final. A nova prévia verificará o funcionamento completo.
