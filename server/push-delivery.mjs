@@ -9,13 +9,14 @@ export async function sendWebPush(subscription,payload,options){
   if(!response.ok)throw Object.assign(new Error('Serviço push recusou a entrega.'),{statusCode:response.status});
   return {statusCode:response.status};
 }
-export async function deliverPush(db,{send=sendWebPush,limit=25,now=new Date()}={}){
+export async function deliverPush(db,{send=sendWebPush,limit=25,now=new Date(),notificationId=null}={}){
   const config=pushConfiguration();if(!config.enabled)return {habilitado:false,enviadas:0};
   const token=randomBytes(16).toString('hex'),at=new Date(now);
   const jobs=await db.transaction(async tx=>{
     const {rows}=await tx.query(`SELECT q.id FROM entregas_push q JOIN notificacoes n ON n.id=q.notificacao_id
-      WHERE (q.estado='pendente' AND q.proxima_em<=$1) OR (q.estado='enviando' AND q.reserva_ate<$1)
-      ORDER BY CASE WHEN n.gravidade='critica' THEN 0 ELSE 1 END,q.id LIMIT $2 FOR UPDATE OF q SKIP LOCKED`,[at.toISOString(),limit]);
+      WHERE ((q.estado='pendente' AND q.proxima_em<=$1) OR (q.estado='enviando' AND q.reserva_ate<$1))
+        AND ($3::integer IS NULL OR n.id=$3)
+      ORDER BY CASE WHEN n.gravidade='critica' THEN 0 ELSE 1 END,q.id LIMIT $2 FOR UPDATE OF q SKIP LOCKED`,[at.toISOString(),limit,notificationId]);
     const ids=rows.map(row=>row.id);if(!ids.length)return [];
     await tx.query("UPDATE entregas_push SET estado='enviando',reserva=$1,reserva_ate=$2,tentativas=tentativas+1 WHERE id=ANY($3::integer[])",[token,new Date(at.getTime()+120000).toISOString(),ids]);
     return (await tx.query(`SELECT q.id,q.tentativas,n.id AS notificacao_id,n.usuario_matricula,n.perfil_destinatario,n.zona_id,n.chamado_id,n.tipo,n.gravidade,n.lido_em,n.criado_em,n.chave,

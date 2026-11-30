@@ -68,5 +68,10 @@ test('SLA dispara em 75% e vencimento uma vez por destinatário/prazo, sem alter
 test('rotina de servidor exige segredo próprio e não aceita uma sessão comum como autorização',async()=>{
   assert.equal((await request('/tarefas/notificacoes',{cookie:supervisor})).status,401);
   const previous=process.env.CRON_SECRET;process.env.CRON_SECRET='segredo-ficticio-com-mais-de-trinta-e-dois-caracteres';
-  try{const r=await fetch(base+'/api/tarefas/notificacoes',{headers:{Authorization:'Bearer '+process.env.CRON_SECRET}});assert.equal(r.status,200);assert.ok('notificacoes_criadas' in await r.json());}finally{if(previous===undefined)delete process.env.CRON_SECRET;else process.env.CRON_SECRET=previous;}
+  try{
+    const fake=await fetch(base+'/api/tarefas/notificacoes',{headers:{'user-agent':'vercel-cron/1.0','ce-type':'com.vercel.schedule.v1beta','ce-vssschedulename':'notificacoes',Authorization:'Bearer incorreto'}});
+    assert.equal(fake.status,401);assert.equal(fake.headers.get('cache-control'),'no-store');
+    const r=await fetch(base+'/api/tarefas/notificacoes',{headers:{Authorization:'Bearer '+process.env.CRON_SECRET}});
+    assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');assert.ok('notificacoes_criadas' in await r.json());
+  }finally{if(previous===undefined)delete process.env.CRON_SECRET;else process.env.CRON_SECRET=previous;}
 });

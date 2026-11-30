@@ -618,7 +618,7 @@ As contas fictícias `tecnico.capital` (Carlos Mendes, Zona 04 — Barra da Tiju
 
 Verificação: sessões novas, sem cookie de bypass da Vercel, abriram os dois endereços com HTTP 200; a API sem sessão continuou respondendo 401. Login, isolamento da zona/locais, recusa de acesso administrativo e interface em 390 px foram conferidos. Senhas dos dois perfis foram recusadas no login Administrativo. Após mudanças de alias ou deploy, repita o acesso em janela privativa para conferir que o domínio público continua atribuído e acessível.
 
-Para testes de push no iPhone, adicione **esse endereço curto** à Tela de Início pelo Safari e ative as notificações em Meu perfil. Instalações/inscrições feitas em outro hostname não são transferidas automaticamente. A validação de entrega física e o agendamento remoto continuam pendentes.
+Para testes de push no iPhone, adicione **esse endereço curto** à Tela de Início pelo Safari e ative as notificações em Meu perfil. Inscrições de outro hostname não são transferidas automaticamente. Enviar teste tenta o envio imediatamente e distingue aceitação pelo serviço de recebimento no aparelho. O `vercel.json` declara Vercel Schedules a cada 15 minutos; em Preview é necessário ativá-lo e conferir o histórico. [Configuração, limites e estado](docs/PUSH-E-PUBLICACAO.md).
 
 A prévia HTTPS da branch de trabalho foi validada em 28/11/2026 com PostgreSQL Neon Free: login, perfis/zonas, portal, criação de chamado, inclusão de participante, atendimento, conclusão, histórico, notificações e persistência. O chamado fictício de verificação #178 permanece encerrado. Produção, agendamento remoto e entrega push em aparelho físico são etapas distintas. Consulte a [revisão dos requisitos](docs/REVISAO-DE-REQUISITOS.md).
 
@@ -665,7 +665,7 @@ A API serverless usa [api/handler.js](api/handler.js), com encaminhamento para `
 - A exportação SQL de domínio não substitui backup completo.
 - PGlite local atende ao desenvolvimento/demonstração em um processo; múltiplas instâncias exigem banco compartilhado apropriado.
 - Testes de nuvem e de dispositivos físicos permanecem separados das verificações locais registradas.
-- Web Push tem implementação e testes simulados; ativação real depende de HTTPS, configuração VAPID, agendamento e permissão do aparelho. Publicação externa e teste físico permanecem pendentes. Consulte a [lista completa de pendências](docs/REVISAO-DE-REQUISITOS.md#o-que-continua-pendente).
+- Web Push tem implementação, testes simulados e envios aceitos pelo serviço real. Recebimento no aparelho ainda não foi comprovado. Vercel Schedules de 15 minutos declarado; ativação e execução automática na Preview precisam de conferência. Não há garantia de entrega instantânea. Consulte a [lista completa de pendências](docs/REVISAO-DE-REQUISITOS.md#o-que-continua-pendente).
 
 ## Histórico e manutenção no GitHub
 

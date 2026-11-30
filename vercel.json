@@ -2,6 +2,15 @@
   "installCommand": "npm ci --omit=dev",
   "buildCommand": "npm run build",
   "outputDirectory": "public",
+  "schedules": {
+    "notificacoes": {
+      "schedule": "*/15 * * * *",
+      "timezone": "America/Sao_Paulo",
+      "jitter": 15,
+      "path": "/api/tarefas/notificacoes",
+      "requestMethod": "GET"
+    }
+  },
   "functions": {
     "api/handler.js": {
       "maxDuration": 300,

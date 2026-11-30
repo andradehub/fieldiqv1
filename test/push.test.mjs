@@ -1,15 +1,15 @@
 import {test,before,after,beforeEach} from 'node:test';import assert from 'node:assert/strict';import {once} from 'node:events';import {randomBytes} from 'node:crypto';import * as webpush from 'web-push';
 import {createDatabase} from '../server/db.mjs';import {createApp} from '../server/app.mjs';import {notify} from '../server/notifications.mjs';import {deliverPush} from '../server/push-delivery.mjs';
-let db,server,base,tech,other,env;
+let db,server,base,tech,other,env,testStatus;
 const keys=webpush.generateVAPIDKeys(),receiver=webpush.generateVAPIDKeys(),sub={endpoint:'https://fcm.googleapis.com/fcm/send/exemplo-ficticio',keys:{p256dh:receiver.publicKey,auth:randomBytes(16).toString('base64url')},chave_publica:keys.publicKey};
 async function request(route,{cookie=tech,method='GET',body}={}){const r=await fetch(base+'/api'+route,{method,headers:{cookie,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});return {status:r.status,data:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]};}
 before(async()=>{
  env=Object.fromEntries(['VAPID_PUBLIC_KEY','VAPID_PRIVATE_KEY','VAPID_SUBJECT'].map(k=>[k,process.env[k]]));Object.assign(process.env,{VAPID_PUBLIC_KEY:keys.publicKey,VAPID_PRIVATE_KEY:keys.privateKey,VAPID_SUBJECT:'mailto:demonstracao@example.com'});
- db=await createDatabase({dataDir:'memory://',demo:true,expandedDemo:false});server=createApp(db).listen(0,'127.0.0.1');await once(server,'listening');base='http://127.0.0.1:'+server.address().port;
+ db=await createDatabase({dataDir:'memory://',demo:true,expandedDemo:false});server=createApp(db,{pushSend:async()=>{if(testStatus!==201)throw {statusCode:testStatus};return {statusCode:201};}}).listen(0,'127.0.0.1');await once(server,'listening');base='http://127.0.0.1:'+server.address().port;
  tech=(await request('/auth/login',{method:'POST',body:{login:'tecnico.capital',senha:'tk2026'}})).cookie;other=(await request('/auth/login',{method:'POST',body:{login:'ana.capital',senha:'tk2026'}})).cookie;
 });
 after(async()=>{await new Promise(r=>server.close(r));await db.close();for(const [k,v]of Object.entries(env)){if(v===undefined)delete process.env[k];else process.env[k]=v;}});
-beforeEach(async()=>{await db.query('DELETE FROM entregas_push');await db.query('DELETE FROM notificacoes');await db.query('DELETE FROM inscricoes_push');await db.query("UPDATE pessoas SET zona_id='cap-04' WHERE matricula='TK-CAP-001'");});
+beforeEach(async()=>{testStatus=201;await db.query('DELETE FROM entregas_push');await db.query('DELETE FROM notificacoes');await db.query('DELETE FROM inscricoes_push');await db.query("UPDATE pessoas SET zona_id='cap-04' WHERE matricula='TK-CAP-001'");});
 const register=()=>request('/push/inscricoes',{method:'POST',body:sub});
 async function event(key,extra={}){return (await notify(db,{usuarios:['TK-CAP-001'],zona:'cap-04',chamado:5,tipo:'atribuicao',titulo:'Cliente fictício, CPF 52998224725',mensagem:'Descrição privada que não pode aparecer no push.',chave:key,...extra}))[0];}
 test('inscrição exige serviço HTTPS conhecido, chaves válidas e usuário autenticado, sem expor chave privada',async()=>{
@@ -39,8 +39,22 @@ test('falha transitória aguarda nova tentativa; inscrição expirada é retirad
 });
 test('aviso próprio não gera push redundante; teste é individual e tem intervalo mínimo',async()=>{
  await register();await event('propria',{ator:'TK-CAP-001'});assert.equal((await db.query('SELECT * FROM entregas_push')).rows.length,0);
- assert.equal((await request('/push/teste',{method:'POST'})).status,200);assert.equal((await request('/push/teste',{method:'POST'})).status,429);assert.equal((await db.query('SELECT * FROM entregas_push')).rows.length,1);
+ const result=await request('/push/teste',{method:'POST'});assert.equal(result.status,200);assert.equal(result.data.envio,'aceito');assert.equal((await request('/push/teste',{method:'POST'})).status,429);assert.equal((await db.query('SELECT estado FROM entregas_push')).rows[0].estado,'enviado');
  await request('/push/inscricoes',{method:'DELETE',body:{endpoint:sub.endpoint}});assert.equal((await db.query('SELECT * FROM entregas_push')).rows.length,0);
+});
+
+test('teste imediato não envia a fila antiga nem eventos de outra conta',async()=>{
+ await register();await event('anterior');
+ await request('/push/inscricoes',{cookie:other,method:'POST',body:{...sub,endpoint:sub.endpoint+'-outra-conta'}});
+ await notify(db,{usuarios:['TK-CAP-002'],zona:'cap-04',tipo:'atribuicao',titulo:'Outra conta',mensagem:'Não enviar neste teste',chave:'outra-conta'});
+ const result=await request('/push/teste',{method:'POST'});assert.equal(result.data.envio,'aceito');
+ const states=(await db.query('SELECT n.tipo,q.estado FROM entregas_push q JOIN notificacoes n ON n.id=q.notificacao_id ORDER BY q.id')).rows;
+ assert.deepEqual(states.map(s=>s.estado),['pendente','pendente','enviado']);
+});
+
+test('teste imediato informa retentativa ou inscrição expirada sem afirmar entrega no aparelho',async()=>{
+ await register();testStatus=503;let r=await request('/push/teste',{method:'POST'});assert.equal(r.data.envio,'pendente');assert.match(r.data.mensagem,/nova tentativa/);
+ await db.query('DELETE FROM entregas_push');await db.query('DELETE FROM notificacoes');testStatus=410;r=await request('/push/teste',{method:'POST'});assert.equal(r.data.envio,'nao_confirmado');assert.equal((await request('/push/config')).data.dispositivos,0);assert.match(r.data.mensagem,/ative/);
 });
 test('transporte padrão cifra o conteúdo e usa prazo total e bloqueio de redirecionamento',async()=>{
   await register();await event('cifrada');const previous=globalThis.fetch;let captured;

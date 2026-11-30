@@ -2,6 +2,16 @@
 
 Este histórico registra o problema que motivou cada entrega e seu efeito na aplicação. Os commits publicados mantêm seus identificadores; as explicações abaixo complementam suas mensagens.
 
+## 2026-11-30 — teste push imediato e agenda de notificações
+
+**Motivo:** o teste anterior apenas enfileirava o aviso e a demonstração não tinha rotina periódica ativa. O responsável não recebeu o teste no iPhone; a conta técnica estava sem inscrições ativas, compatível com a revogação por troca de senha/logout. Era necessário tornar o diagnóstico verificável e separar implementação de validação física.
+
+**Alteração:** Enviar teste agora tenta imediatamente apenas o novo registro da própria conta, depois do commit. Resposta informa aceitação do serviço, retentativa pendente ou envio não confirmado; não afirma exibição no aparelho. O envio geral permanece na fila persistente. `vercel.json` declara `notificacoes` com Vercel Schedules a cada 15 minutos e jitter de 15 minutos, sem plano pago. Rota exige segredo, recusa cabeçalhos de cron falsificados, não usa cache e registra somente contadores. README e documentos distinguem código, configuração, ativação de Preview e recebimento físico.
+
+**Evidência remota anterior à alteração:** execução autenticada em 30/11 processou 25 entregas e o serviço real aceitou 24. Isso não comprova qual aparelho exibiu os avisos. Conta técnica sem inscrição ativa; novo teste físico depende de reativação. Schedules novos em Preview começam inativos; a ativação e execução periódica precisam de conferência na plataforma.
+
+**Validação local:** 52 testes de regras/API aprovados, incluindo dez de push com isolamento da tentativa imediata, manutenção da fila antiga, falha transitória e inscrição expirada. Teste de navegador em 390/1440 px com dois scans axe sem violações; envio simulado e confirmação distinta de exibição no aparelho. Sintaxe de 54 arquivos, build e 76 links locais aprovados. Relatórios e credenciais permanecem privados.
+
 ## 2026-11-28 — endereço de avaliação sem login da Vercel
 
 **Motivo:** o endereço longo da branch dificultava o compartilhamento e a proteção da Vercel impedia técnicos e clientes sem conta da plataforma de avaliar o FieldIQ.

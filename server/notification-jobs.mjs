@@ -34,7 +34,19 @@ function validCron(header){
 }
 export async function runNotificationJobs(db){return {...await evaluateSla(db),push:await deliverPush(db)};}
 export function registerNotificationJobRoute(app,db,{run=()=>runNotificationJobs(db)}={}){
-  app.get('/api/tarefas/notificacoes',async(req,res)=>{insist(validCron(req.headers.authorization),401,'Rotina não autorizada.');res.json(await run());});
+  app.get('/api/tarefas/notificacoes',async(req,res)=>{
+    res.set('Cache-Control','no-store');
+    insist(validCron(req.headers.authorization),401,'Rotina não autorizada.');
+    const result=await run();
+    // Counts only: never log authentication headers, people or push endpoints.
+    console.info('FieldIQ: rotina de notificações concluída',JSON.stringify({
+      chamados_avaliados:result.chamados_avaliados,
+      notificacoes_criadas:result.notificacoes_criadas,
+      push_processadas:result.push?.processadas??0,
+      push_enviadas:result.push?.enviadas??0
+    }));
+    res.json(result);
+  });
 }
 export function startNotificationJobs(db,{intervalMs=60000,run=()=>runNotificationJobs(db)}={}){
   let pending=null,stopping=false;

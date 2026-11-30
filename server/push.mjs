@@ -2,7 +2,8 @@ import {randomBytes} from 'node:crypto';
 import {insist} from './permissions.mjs';
 import {pushConfiguration,validSubscription} from './push-store.mjs';
 import {notify} from './notifications.mjs';
-export function registerPushRoutes(api,db){
+import {deliverPush} from './push-delivery.mjs';
+export function registerPushRoutes(api,db,{send}={}){
   api.get('/push/config',async(req,res)=>{
     const config=pushConfiguration(),total=(await db.query('SELECT count(*)::int AS n FROM inscricoes_push WHERE usuario_matricula=$1 AND chave_publica=$2',[req.user.matricula,config.publicKey])).rows[0].n;
     res.json({disponivel:config.enabled,chave_publica:config.publicKey,dispositivos:total});
@@ -33,11 +34,18 @@ export function registerPushRoutes(api,db){
   });
   api.post('/push/teste',async(req,res)=>{
     insist(pushConfiguration().enabled,503,'Os avisos no celular ainda precisam de configuração.');
-    await db.transaction(async tx=>{
+    const id=await db.transaction(async tx=>{
       await tx.query('SELECT matricula FROM pessoas WHERE matricula=$1 FOR UPDATE',[req.user.matricula]);
       insist((await tx.query('SELECT id FROM inscricoes_push WHERE usuario_matricula=$1',[req.user.matricula])).rows.length,409,'Ative os avisos em um dispositivo primeiro.');
       insist(!(await tx.query("SELECT id FROM notificacoes WHERE usuario_matricula=$1 AND tipo='push_teste' AND criado_em>now()-interval '1 minute'",[req.user.matricula])).rows.length,429,'Aguarde um minuto entre testes.');
-      await notify(tx,{usuarios:[req.user.matricula],ator:req.user.matricula,zona:req.user.zona_id,tipo:'push_teste',titulo:'Teste de notificação do FieldIQ',mensagem:'Um aviso de teste foi solicitado para seus dispositivos cadastrados.',chave:'push-teste:'+req.user.matricula+':'+Math.floor(Date.now()/60000)});
-    });res.json({ok:true,mensagem:'Teste colocado na fila de envio. Aguarde a rotina do servidor.'});
+      const [id]=await notify(tx,{usuarios:[req.user.matricula],ator:req.user.matricula,zona:req.user.zona_id,tipo:'push_teste',titulo:'Teste de notificação do FieldIQ',mensagem:'Um aviso de teste foi solicitado para seus dispositivos cadastrados.',chave:'push-teste:'+req.user.matricula+':'+Math.floor(Date.now()/60000)});
+      return id;
+    });
+    // Commit first; send only this user's newly-created test, never the backlog.
+    insist(Number.isInteger(id)&&id>0,409,'Não foi possível criar o teste. Confira se a conta continua ativa.');
+    const result=await deliverPush(db,{send,notificationId:id,limit:10});
+    const pending=(await db.query("SELECT count(*)::int AS n FROM entregas_push WHERE notificacao_id=$1 AND estado IN ('pendente','enviando')",[id])).rows[0].n;
+    const accepted=result.enviadas>0;
+    res.json({ok:true,envio:accepted?'aceito':pending?'pendente':'nao_confirmado',mensagem:accepted?'O serviço de notificações aceitou o teste. Confira o aviso no celular; essa confirmação não comprova a exibição no aparelho.':pending?'O serviço ainda não aceitou o teste. Uma nova tentativa ficou na fila para a rotina automática.':'Não foi possível confirmar o envio. Desative e ative os avisos neste dispositivo e tente novamente.'});
   });
 }

@@ -92,7 +92,7 @@ export async function exportDomainSQL(db, user={role:'administrativo'}) {
   return sql + 'COMMIT;\n';
 }
 
-export function createApp(db) {
+export function createApp(db,{pushSend}={}) {
   const app = express();
   if (process.env.NODE_ENV === 'production') app.set('trust proxy',1);
   app.disable('x-powered-by');
@@ -276,7 +276,7 @@ export function createApp(db) {
     const visible=rows.length?new Set(Object.keys(rows[0])):null;
     res.json({tabela:req.params.table,linhas:rows,colunas:columns.rows.filter(c => !['senha_hash','foto','cpf','login'].includes(c.column_name)&&(!visible||visible.has(c.column_name)))});
   });
-  registerPushRoutes(api,db);
+  registerPushRoutes(api,db,{send:pushSend});
   registerNotificationRoutes(api,db);
   registerUserRoutes(api,db);
   registerTechnicianRoutes(api,db);
