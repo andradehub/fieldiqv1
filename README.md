@@ -277,6 +277,16 @@ O cliente não acessa anexos internos. A identificação de recorrências usa te
 
 O portal `/cliente.html` possui layout e dados próprios: locais vinculados, elevadores, solicitações pendentes, atendimentos concluídos e formulário de nova solicitação. Não mostra indicadores de funcionários ou diretório interno.
 
+Cada solicitação possui **Acompanhar atendimento**, com aceite da triagem, início e conclusão, horários e número do chamado. O cliente identifica o responsável e os participantes atuais, com nome, cargo, telefone e e-mail profissionais cadastrados. Links abrem o discador ou o aplicativo de e-mail, sem envio automático. A consulta permanece restrita às solicitações da própria conta e aos locais vinculados, mesmo que outro representante possua acesso ao mesmo local. Remover um integrante retira seu contato da consulta seguinte. A atualização periódica preserva o acompanhamento aberto.
+
+Na triagem, a gestão pode revisar título/descrição e definir prioridade A/B/C, SLA, classificação e responsável. Relato original e abertura são preservados. `titulo_triagem` e `descricao_triagem` guardam a versão apresentada ao cliente; anotações técnicas posteriores não são publicadas automaticamente. Diagnóstico, solução interna, anexos, CPF e login continuam privados. A prioridade também pode ser alterada posteriormente pela gestão, com histórico.
+
+### Peças solicitadas
+
+Os detalhes do chamado têm a aba **Peças solicitadas**, com nome livre e quantidade inteira positiva. Responsável, participantes e gestão podem adicionar vários itens em chamados ativos; demais consultas respeitam as permissões da zona. Adição/remoção registra autor e horário no histórico. Encerrados permitem somente consulta até reabertura. O registro não comprova compra, recebimento ou utilização nem envia pedidos à logística; essa integração é futura. A lista é interna, sem exposição ao cliente. A tabela integra catálogo e exportação de domínio por zona.
+
+Migrações 010/011 acrescentam campos da triagem e tabela de peças sem recriar chamados. Etapa verificada com 57 testes de regras/API, sintaxe de 57 arquivos JavaScript, build e cinco scans axe de portal/peças em 320, 390, 834 e 1440 px, sem violações nos cenários. Capturas usam dados fictícios; emulação não substitui avaliação física.
+
 O formulário de nova solicitação mantém espaçamento uniforme entre campos, aviso de encaminhamento e botão de envio. No celular, o botão usa a largura disponível para facilitar o toque.
 
 ### Cadastro e vínculo

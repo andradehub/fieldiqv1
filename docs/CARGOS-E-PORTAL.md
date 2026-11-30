@@ -59,12 +59,16 @@ Fluxo:
 
 1. O cliente informa elevador, título e descrição. O servidor registra a abertura e deixa a solicitação aguardando triagem.
 2. O supervisor da zona, ou o Administrativo, recebe a solicitação em **Solicitações de clientes**.
-3. A triagem define prioridade, classificação, SLA e responsável. Aceitar cria um único chamado; retornar exige justificativa visível ao cliente.
+3. A triagem permite revisar título/descrição e definir prioridade, classificação, SLA e responsável. Relato original preservado; a versão revisada é gravada separadamente. Aceitar cria um único chamado; retornar exige justificativa visível ao cliente.
 4. A abertura original da solicitação é preservada no chamado: o tempo aguardando triagem não é apagado do SLA. O aceite tem seu próprio horário.
-5. O cliente acompanha o status e a conclusão no portal, sem acesso ao diagnóstico interno, equipe técnica ou anexos internos.
+5. O cliente acompanha aceite, início e conclusão e consulta nome, cargo, telefone e e-mail profissionais do responsável e dos participantes atuais dos próprios chamados. Não acessa diretório geral, CPF, login, diagnóstico, solução interna ou anexos internos. Anotações técnicas posteriores não substituem a descrição pública da triagem.
 6. Enquanto aguarda triagem, pode enviar **Lembrar a empresa**, com intervalo de uma hora entre lembretes. O lembrete e seu horário aparecem no painel interno. Não são enviados e-mails, WhatsApp ou notificações push.
 
 O acesso local fictício é `cliente.barra`, senha `tk2026`, vinculado ao local demonstrativo da Barra. Acesso rápido com senha conhecida é exclusivo do modo local de demonstração; o modo remoto usa a senha de demonstração configurada no servidor.
+
+## Peças solicitadas
+
+A aba do chamado registra nome livre e quantidade de várias peças, com autoria e horário. Responsável, participantes e gestão podem adicionar/remover itens em chamados ativos, com histórico. Não equivale a compra ou uso confirmado. Integração com logística, compras e estoque é futura. Esses registros são internos e não compõem o acompanhamento do cliente.
 
 ## Dados de demonstração
 

@@ -222,7 +222,7 @@ async function loadSuggestion(){
 function openTicket(id){
   const c=state.chamados.find(c=>c.id===Number(id))??state.ui.technicianProfile?.data?.chamados.find(c=>c.id===Number(id));
   if(!c)return;
-  state.ui.ticket={record:c,tab:'overview',ai:null,feedback:null,attachments:null,intervals:null,clockLoadedAt:Date.now(),draft:{
+  state.ui.ticket={record:c,tab:'overview',ai:null,feedback:null,attachments:null,intervals:null,parts:null,clockLoadedAt:Date.now(),draft:{
     descricao:c.descricao??'',solucao:c.solucao??'',status:c.status,tecnico:c.tecnico??'',tipo_obra:c.tipo_obra,prioridade:c.prioridade,sla_horas:c.sla_horas
   }};
   renderTicket();
@@ -233,9 +233,9 @@ function openTicket(id){
 async function loadTicketExtras(){
   const current=state.ui.ticket;if(!current)return;
   try{
-    const [files,times]=await Promise.all([api('/chamados/'+current.record.id+'/anexos'),api('/chamados/'+current.record.id+'/atendimentos')]);
+    const [files,times,parts]=await Promise.all([api('/chamados/'+current.record.id+'/anexos'),api('/chamados/'+current.record.id+'/atendimentos'),api('/chamados/'+current.record.id+'/pecas')]);
     if(state.ui.ticket!==current)return;
-    current.attachments=files.anexos;current.intervals=times.atendimentos;current.filesError=null;
+    current.attachments=files.anexos;current.intervals=times.atendimentos;current.parts=parts.pecas;current.filesError=null;
   }catch(error){if(state.ui.ticket===current){current.attachments=[];current.filesError=error.message;}}
   if(state.ui.ticket===current)renderTicket(true);
 }
@@ -345,6 +345,8 @@ document.addEventListener('click',event=>{
     current.tab='edit';current.draft.status='resolvido';renderTicket();$('ed-solucao')?.focus();return;
   }
   if(action==='close-ticket'){$('ticket-dialog').close();return;}
+  if(action==='part-row-add'){state.ui.ticket.partsDraft.push({nome:'',quantidade:1});renderTicket(true);return;}
+  if(action==='part-row-remove'){state.ui.ticket.partsDraft.splice(Number(target.dataset.index),1);renderTicket(true);return;}
   if(action==='ticket-tab'){if(state.ui.ticket){state.ui.ticket.tab=target.dataset.tab;renderTicket();$('ticket-dialog').querySelector('.sheet-tabs [data-tab="'+state.ui.ticket.tab+'"]')?.focus();}return;}
   if(action==='toggle-menu'){state.ui.sidebar?closeMenu():openMenu();return;}
   if(action==='close-menu'){closeMenu();return;}
@@ -395,6 +397,8 @@ document.addEventListener('click',event=>{
       const c=state.ui.ticket.record;
       await api('/chamados/'+c.id+'/atendimento',{method:'POST',body:{revisao:c.revisao,acao:action==='attendance-start'?'iniciar':'pausar'}});
       await refreshTicket(c.id);toast(action==='attendance-start'?'Atendimento iniciado. Horário registrado.':'Atendimento pausado. O SLA continua contando.');
+    }else if(action==='part-delete'){
+      const id=state.ui.ticket.record.id;await api('/chamados/'+id+'/pecas/'+target.dataset.id,{method:'DELETE'});await refreshTicket(id,'parts');toast('Solicitação de peça removida e registrada no histórico.');
     }else if(action==='attachment-delete'){
       const id=state.ui.ticket.record.id;await api('/anexos/'+target.dataset.id,{method:'DELETE'});await refreshTicket(id,'files');toast('Anexo excluído.');
     }else if(action==='refresh'){
@@ -430,6 +434,9 @@ document.addEventListener('submit',event=>{
   void execute(event.submitter,type,async()=>{
     const data=Object.fromEntries(new FormData(form));
     if(type==='login'){await enterAccount(data.login,data.senha);}
+    else if(type==='parts'){
+      const current=state.ui.ticket,id=current.record.id;await api('/chamados/'+id+'/pecas',{method:'POST',body:{itens:current.partsDraft.map(p=>({nome:p.nome,quantidade:Number(p.quantidade)}))}});current.partsDraft=[{nome:'',quantidade:1}];await refreshTicket(id,'parts');toast('Peças solicitadas registradas no chamado.');
+    }
     else if(type==='new-ticket'){
       const {step,...draft}=state.ui.newTicket;
       const created=await api('/chamados',{method:'POST',body:{...draft,elevador_id:Number(draft.elevador_id),sla_horas:Number(draft.sla_horas),tecnico:draft.tecnico||null}});
@@ -469,6 +476,7 @@ document.addEventListener('submit',event=>{
 
 document.addEventListener('input',event=>{
   const target=event.target;
+  if(target.dataset.partField&&state.ui.ticket)state.ui.ticket.partsDraft[Number(target.dataset.partIndex)][target.dataset.partField]=target.value;
   if(target.dataset.input==='profile-ticket-search'){state.ui.technicianProfile.search=target.value;state.ui.technicianProfile.page=1;renderView(true);}
   if(target.closest('form[data-form="user"]'))rememberUserDraft();
   if(target.dataset.newfield){
@@ -492,7 +500,7 @@ document.addEventListener('change',event=>{
   if(target.dataset.change==='profile-ticket-status'){state.ui.technicianProfile.status=target.value;state.ui.technicianProfile.page=1;renderView();}
   if(target.id==='user-role')updateJobChoices();
   if(target.id==='review-action'){
-    const accept=target.value==='aceitar';$('review-accept').hidden=!accept;$('review-return-field').hidden=accept;$('review-return').required=!accept;$('review-sla').required=accept;
+    const accept=target.value==='aceitar';$('review-accept').hidden=!accept;$('review-return-field').hidden=accept;$('review-return').required=!accept;for(const id of ['review-sla','review-title','review-description'])$(id).required=accept;
   }
   if(target.closest('form[data-form="user"]'))rememberUserDraft();
   if(target.dataset.filter){state.ui.ticketPage=1;state.ui.filters[target.dataset.filter]=target.value;renderView(true);}

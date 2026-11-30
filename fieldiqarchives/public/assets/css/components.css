@@ -118,3 +118,5 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:20px;margin:0;background
   .responsive-table td.card-action .button{width:100%}
   .responsive-table .cell-title{max-width:none;font-size:15px;line-height:1.55}
 }
+
+.parts-section{display:grid;gap:1rem}.parts-list{display:grid;gap:.75rem}.part-record{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:1rem;border:1px solid var(--border);border-radius:10px}.part-record>div{display:grid;gap:.3rem;min-width:0}.part-record strong{overflow-wrap:anywhere}.part-record span{font-size:.875rem}.part-record small{color:var(--muted);font-size:.75rem}.parts-draft{display:grid;gap:1rem}.part-input-row{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;align-items:end;gap:.75rem}.part-input-row input{min-width:0;width:100%}@media(max-width:600px){.part-input-row{grid-template-columns:minmax(0,1fr) 90px}.part-input-row>button{grid-column:1/-1;justify-self:end}.part-record{align-items:flex-start;flex-wrap:wrap}}

@@ -1,3 +1,4 @@
+import {registerPartRoutes} from './parts.mjs';
 import {registerPushRoutes} from './push.mjs';
 import {registerNotificationJobRoute} from './notification-jobs.mjs';
 import {registerNotificationRoutes,notifyAssignment} from './notifications.mjs';
@@ -68,6 +69,7 @@ const tableQueries = {
   avaliacoes_ia: 'SELECT a.* FROM avaliacoes_ia a JOIN sugestoes_ia s ON s.id=a.sugestao_id JOIN vw_chamados_metricas c ON c.id=s.chamado_id WHERE ($1::boolean OR c.zona_id=$2)',
   atendimentos: 'SELECT a.* FROM atendimentos a JOIN vw_chamados_metricas c ON c.id=a.chamado_id WHERE ($1::boolean OR c.zona_id=$2)',
   equipe_chamado: 'SELECT e.* FROM equipe_chamado e JOIN vw_chamados_metricas c ON c.id=e.chamado_id WHERE ($1::boolean OR c.zona_id=$2)',
+  pecas_solicitadas: 'SELECT p.* FROM pecas_solicitadas p JOIN vw_chamados_metricas c ON c.id=p.chamado_id WHERE ($1::boolean OR c.zona_id=$2)',
   anexos_chamados: 'SELECT a.id,a.chamado_id,a.usuario_matricula,a.nome,a.tipo,a.tamanho,a.sha256,a.criado_em FROM anexos_chamados a JOIN vw_chamados_metricas c ON c.id=a.chamado_id WHERE ($1::boolean OR c.zona_id=$2)'
 };
 function sqlValue(value) {
@@ -276,6 +278,7 @@ export function createApp(db,{pushSend}={}) {
     const visible=rows.length?new Set(Object.keys(rows[0])):null;
     res.json({tabela:req.params.table,linhas:rows,colunas:columns.rows.filter(c => !['senha_hash','foto','cpf','login'].includes(c.column_name)&&(!visible||visible.has(c.column_name)))});
   });
+  registerPartRoutes(api,db);
   registerPushRoutes(api,db,{send:pushSend});
   registerNotificationRoutes(api,db);
   registerUserRoutes(api,db);

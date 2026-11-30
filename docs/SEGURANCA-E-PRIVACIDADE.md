@@ -44,6 +44,8 @@ Web Push possui inscrições por usuário/dispositivo, revogação no logout e n
 
 ## Evidências de testes para explicar no TCC
 
+No acompanhamento do cliente, contatos profissionais são disponibilizados somente para a equipe atual dos chamados originados nas próprias solicitações e ainda vinculados aos locais autorizados. A API seleciona nome, cargo, telefone e e-mail, sem matrícula, CPF, login ou senha. Relato original e revisão da triagem ficam separados: notas técnicas posteriores não são publicadas automaticamente. Peças solicitadas permanecem internas, com autorização por zona e participação para escrita e histórico de autoria. Testes incluem revogação do vínculo do local, remoção de integrante, outro representante do mesmo local e acessos fora do escopo.
+
 Executar em ambiente de demonstração com `npm test`:
 
 1. Tentar login com texto de SQL injection: resposta 401, sem cookie de sessão.

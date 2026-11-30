@@ -2,6 +2,14 @@
 
 Este histórico registra o problema que motivou cada entrega e seu efeito na aplicação. Os commits publicados mantêm seus identificadores; as explicações abaixo complementam suas mensagens.
 
+## 2026-11-30 — acompanhamento do cliente, triagem revisada e peças solicitadas
+
+**Motivo:** o cliente precisava acompanhar o aceite e encontrar os contatos da equipe. A supervisão precisava organizar relatos incompletos sem apagar o original. Também foi solicitado registro de peças/quantidades para futura integração logística.
+
+**Alteração:** portal com etapas, horários, responsável e contatos profissionais da equipe atual das solicitações próprias. Triagem revisa título/descrição e define criticidade; guarda versão pública separada, preservando original e SLA, sem revelar notas internas posteriores. Peças solicitadas admite nomes livres e quantidades, permissões de equipe/gestão, autoria e histórico; catálogo/exportação por zona. Migrações 010/011 preservam dados. Não envia pedidos à logística nem comprova compra/uso.
+
+**Validação:** 57 testes de regras/API, 57 arquivos JavaScript e build aprovados. Portal em 320/390/834/1440 px e peças em 390 px com cinco scans axe sem violações, sem transbordamento ou erros JavaScript nos cenários. Campos, duas peças, triagem e preservação do acompanhamento aberto exercitados. Dados/contatos fictícios; emulação não comprova uso físico ou funcionamento de serviços futuros.
+
 ## 2026-11-30 — teste push imediato e agenda de notificações
 
 **Motivo:** o teste anterior apenas enfileirava o aviso e a demonstração não tinha rotina periódica ativa. O responsável não recebeu o teste no iPhone; a conta técnica estava sem inscrições ativas, compatível com a revogação por troca de senha/logout. Era necessário tornar o diagnóstico verificável e separar implementação de validação física.
