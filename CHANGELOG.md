@@ -2,6 +2,14 @@
 
 Este histórico registra o problema que motivou cada entrega e seu efeito na aplicação. Os commits publicados mantêm seus identificadores; as explicações abaixo complementam suas mensagens.
 
+## 2026-12-02 — documentação organizada e verificações do repositório
+
+O README concentrava instalação, regras, API e relatos de revisão em quase 700 linhas. A apresentação foi reescrita e o detalhamento reunido em guias de funcionalidades, instalação, arquitetura, API e testes. Os diagramas foram preservados e o modelo de dados atualizado com acompanhamento do cliente e peças. O caminho antigo da arquitetura aponta para o guia atual.
+
+Para reduzir publicação acidental de dados privados, o projeto passa a conferir caminhos versionados e links Markdown, além de procurar segredos com Gitleaks no GitHub Actions. Os jobs usam permissões de leitura, ações fixadas por commit, instalação sem scripts e nenhuma credencial da hospedagem. SECURITY.md descreve relato de falhas e tratamento de credenciais; a proposta de proteção contra exclusão/force push está documentada e em JSON, mas exige ativação no painel. A senha demonstrativa local e os acessos do site não foram alterados.
+
+Verificação: 59 testes de regras/API/repositório aprovados, sintaxe de 58 arquivos JavaScript, build e links locais conferidos; auditoria de dependências sem alertas conhecidos. Gitleaks 8.30.1 inspecionou o histórico disponível. Uma expressão de acesso a variável de ambiente foi reconhecida como falso positivo e recebeu exceção apenas pelo fingerprint histórico. Um token sintético em repositório isolado foi recusado, inclusive no mesmo caminho. Não houve reescrita de histórico, merge na main, alteração do banco ou ativação automática das regras do GitHub.
+
 ## 2026-11-30 — acompanhamento do cliente, triagem revisada e peças solicitadas
 
 **Motivo:** o cliente precisava acompanhar o aceite e encontrar os contatos da equipe. A supervisão precisava organizar relatos incompletos sem apagar o original. Também foi solicitado registro de peças/quantidades para futura integração logística.

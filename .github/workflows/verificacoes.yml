@@ -1,0 +1,58 @@
+name: Verificações
+
+on:
+  push:
+    branches: [main, codex/banco-e-recorrencias]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verificacoes-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  projeto:
+    name: Código, testes e documentação
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Instalar dependências sem scripts de instalação
+        run: npm ci --ignore-scripts
+      - name: Conferir arquivos privados e links
+        run: node scripts/check-repository.mjs
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - name: Consultar vulnerabilidades conhecidas
+        run: npm audit --audit-level=high --ignore-scripts
+
+  segredos:
+    name: Segredos no Git
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITLEAKS_VERSION: '8.30.1'
+          GITLEAKS_ENABLE_COMMENTS: 'false'
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: 'false'
+          GITLEAKS_ENABLE_SUMMARY: 'false'
+      - name: Conferir também o histórico disponível
+        run: gitleaks git --redact --log-opts=--all --no-banner
