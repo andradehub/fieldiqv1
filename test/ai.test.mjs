@@ -13,8 +13,8 @@ test('sem evidência: não inventa solução e não chama provedor',async()=>{
   assert.match(answer.sugestao,/Não há soluções anteriores suficientes/);
 });
 test('identificação de recorrências usa somente histórico local, mesmo com configurações antigas de LLM',async()=>{
-  const previousFetch=globalThis.fetch,previousKey=process.env.OPENAI_API_KEY,previousModel=process.env.OPENAI_MODEL;
-  process.env.OPENAI_API_KEY='valor-ficticio-antigo';process.env.OPENAI_MODEL='modelo-antigo';
+  const previousFetch=globalThis.fetch,previousKey=process.env.LEGACY_API_KEY,previousModel=process.env.LEGACY_MODEL;
+  process.env.LEGACY_API_KEY='valor-ficticio-antigo';process.env.LEGACY_MODEL='modelo-antigo';
   try{
     globalThis.fetch=()=>{throw new Error('Não deve haver chamada externa');};
     const result=await suggestForTicket(fakeDatabase(),current,[earlier]);
@@ -22,7 +22,7 @@ test('identificação de recorrências usa somente histórico local, mesmo com c
     assert.match(result.limites,/avaliação completa do técnico/);assert.match(result.sugestao,/Solução fictícia documentada/);
   }finally{
     globalThis.fetch=previousFetch;
-    if(previousKey===undefined)delete process.env.OPENAI_API_KEY;else process.env.OPENAI_API_KEY=previousKey;
-    if(previousModel===undefined)delete process.env.OPENAI_MODEL;else process.env.OPENAI_MODEL=previousModel;
+    if(previousKey===undefined)delete process.env.LEGACY_API_KEY;else process.env.LEGACY_API_KEY=previousKey;
+    if(previousModel===undefined)delete process.env.LEGACY_MODEL;else process.env.LEGACY_MODEL=previousModel;
   }
 });

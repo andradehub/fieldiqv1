@@ -2,7 +2,7 @@ name: Verificações
 
 on:
   push:
-    branches: [main, codex/banco-e-recorrencias]
+    branches: [main, desenvolvimento]
   pull_request:
 
 permissions:

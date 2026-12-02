@@ -2,6 +2,12 @@
 
 Este histórico registra o problema que motivou cada entrega e seu efeito na aplicação. Os commits publicados mantêm seus identificadores; as explicações abaixo complementam suas mensagens.
 
+## 2026-12-02 — nomes próprios do projeto
+
+A branch de trabalho passa a se chamar `desenvolvimento`. Links, clone, verificação automática, proposta de proteção e instruções de publicação acompanham esse nome. O teste de independência de provedor usa nomes genéricos para configurações antigas. As regras da aplicação e o banco permanecem os mesmos.
+
+A migração é preparada em paralelo, preservando o destino público até a conferência do novo deploy. Domínio, banco, credenciais e histórico de atendimentos são mantidos. Vínculos de ambiente e agendamento da hospedagem precisam acompanhar a nova branch. Commits anteriores não são reescritos por essa mudança de nomenclatura.
+
 ## 2026-12-02 — documentação organizada e verificações do repositório
 
 O README concentrava instalação, regras, API e relatos de revisão em quase 700 linhas. A apresentação foi reescrita e o detalhamento reunido em guias de funcionalidades, instalação, arquitetura, API e testes. Os diagramas foram preservados e o modelo de dados atualizado com acompanhamento do cliente e peças. O caminho antigo da arquitetura aponta para o guia atual.

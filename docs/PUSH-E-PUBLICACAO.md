@@ -28,8 +28,8 @@ O código de inscrição, envio e recebimento está implementado. A prévia HTTP
 
 ### Ativar e conferir na Vercel
 
-1. Aguarde o deploy da branch `codex/banco-e-recorrencias` ficar Ready.
-2. Abra o projeto `andradehub-fieldiqv1` → **Schedules** → **Preview** → branch `codex/banco-e-recorrencias`.
+1. Aguarde o deploy da branch `desenvolvimento` ficar Ready.
+2. Abra o projeto `andradehub-fieldiqv1` → **Schedules** → **Preview** → branch `desenvolvimento`.
 3. Abra `notificacoes` e use **Run Schedule**. Confira sucesso no histórico e o log `FieldIQ: rotina de notificações concluída`, que contém somente contadores.
 4. No menu do schedule, escolha **Enable** para manter a cadência. Em Preview, schedules novos começam inativos; a ativação é configuração da plataforma e é preservada nos próximos deploys da mesma branch. Habilitações temporárias expiram.
 5. Confira uma execução pela cadência, sem botão, navegador ou servidor local aberto. GET manual autenticado prova a rotina, mas não o agendamento.

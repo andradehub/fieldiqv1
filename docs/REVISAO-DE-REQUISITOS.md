@@ -1,6 +1,6 @@
 # Revisão dos pedidos do FieldIQ
 
-Revisão atualizada em 30/11/2026. Esta lista compara os pedidos da conversa com a implementação e os testes da branch `codex/banco-e-recorrencias`. A existência de código parcial ou de uma dependência instalada não conta como funcionalidade entregue. Publicar a branch, integrar à `main` e disponibilizar um endereço HTTPS são etapas diferentes.
+Revisão atualizada em 30/11/2026. Esta lista compara os pedidos da conversa com a implementação e os testes da branch `desenvolvimento`. A existência de código parcial ou de uma dependência instalada não conta como funcionalidade entregue. Publicar a branch, integrar à `main` e disponibilizar um endereço HTTPS são etapas diferentes.
 
 ## Problemas corrigidos nesta revisão
 

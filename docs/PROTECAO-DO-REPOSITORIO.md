@@ -4,7 +4,7 @@ Este guia separa o que está nos arquivos do projeto das configurações que pre
 
 ## Regras propostas para o GitHub
 
-Em **Settings → Rules → Rulesets**, crie um ruleset de branches com os alvos `main` e `codex/banco-e-recorrencias`. A configuração proposta também está em [protecao-branches.json](../.github/protecao-branches.json), para conferência ou importação quando disponível no painel:
+Em **Settings → Rules → Rulesets**, crie um ruleset de branches com os alvos `main` e `desenvolvimento`. A configuração proposta também está em [protecao-branches.json](../.github/protecao-branches.json), para conferência ou importação quando disponível no painel:
 
 | Configuração | Proposta |
 | --- | --- |

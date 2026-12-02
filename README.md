@@ -6,7 +6,7 @@ O FieldIQ reúne solicitações de clientes, atendimento em campo e acompanhamen
 
 O projeto faz parte de um TCC. A demonstração usa dados fictícios e pode ser acessada pela [área da equipe](https://fieldiq-tcc.vercel.app) ou pelo [portal do cliente](https://fieldiq-tcc.vercel.app/cliente.html), com uma conta autorizada. Não é necessário ter conta na Vercel.
 
-**Código atual:** [codex/banco-e-recorrencias](https://github.com/andradehub/fieldiqv1/tree/codex/banco-e-recorrencias). A `main` ainda contém uma versão anterior; as [diferenças estão na revisão em andamento](https://github.com/andradehub/fieldiqv1/pull/2).
+**Código atual:** [desenvolvimento](https://github.com/andradehub/fieldiqv1/tree/desenvolvimento). A `main` ainda contém uma versão anterior; consulte as [alterações em revisão](https://github.com/andradehub/fieldiqv1/compare/main...desenvolvimento).
 
 ## O que a aplicação oferece
 
@@ -63,7 +63,7 @@ A sugestão serve como direcionamento. O técnico continua responsável pela ava
 É necessário ter Node.js 22 ou superior e npm.
 
 ```sh
-git clone --branch codex/banco-e-recorrencias https://github.com/andradehub/fieldiqv1.git
+git clone --branch desenvolvimento https://github.com/andradehub/fieldiqv1.git
 cd fieldiqv1
 npm ci
 npm start

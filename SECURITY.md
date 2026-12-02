@@ -28,4 +28,4 @@ O workflow informa falhas depois que um commit é enviado. Exigir seu resultado 
 
 ## Escopo de manutenção
 
-A revisão em desenvolvimento está em `codex/banco-e-recorrencias`. Versões históricas não têm suporte de segurança separado. Não existe certificação de segurança ou de conformidade com a LGPD; a utilização com dados reais exige avaliação do ambiente, dos acessos e dos procedimentos da organização.
+A revisão em desenvolvimento está em `desenvolvimento`. Versões históricas não têm suporte de segurança separado. Não existe certificação de segurança ou de conformidade com a LGPD; a utilização com dados reais exige avaliação do ambiente, dos acessos e dos procedimentos da organização.

@@ -4,7 +4,7 @@
   "enforcement": "active",
   "conditions": {
     "ref_name": {
-      "include": ["refs/heads/main", "refs/heads/codex/banco-e-recorrencias"],
+      "include": ["refs/heads/main", "refs/heads/desenvolvimento"],
       "exclude": []
     }
   },

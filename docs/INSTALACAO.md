@@ -17,7 +17,7 @@ A conexão com a internet é necessária para instalar as dependências. Depois 
 Execute na pasta/unidade em que deseja guardar o projeto:
 
 ```powershell
-git clone --branch codex/banco-e-recorrencias https://github.com/andradehub/fieldiqv1.git
+git clone --branch desenvolvimento https://github.com/andradehub/fieldiqv1.git
 cd fieldiqv1
 npm ci
 npm start
@@ -108,7 +108,7 @@ Não publique `.env`, chaves de API, senhas reais ou URLs de conexão com creden
 
 ### Endereço compartilhável de demonstração
 
-O subdomínio gratuito `fieldiq-tcc.vercel.app` está vinculado à branch `codex/banco-e-recorrencias`. Na Vercel, a exceção de Deployment Protection foi aplicada somente a esse alias; as demais prévias continuam sujeitas à proteção do projeto. A atribuição de domínio e a exceção são configurações da plataforma, não do `vercel.json`. Um novo projeto precisa configurar esses itens novamente. Não foi adquirido domínio próprio.
+O subdomínio gratuito `fieldiq-tcc.vercel.app` está vinculado à branch `desenvolvimento`. Na Vercel, a exceção de Deployment Protection foi aplicada somente a esse alias; as demais prévias continuam sujeitas à proteção do projeto. A atribuição de domínio e a exceção são configurações da plataforma, não do `vercel.json`. Um novo projeto precisa configurar esses itens novamente. Não foi adquirido domínio próprio.
 
 As contas fictícias `tecnico.capital` (Carlos Mendes, Zona 04 — Barra da Tijuca) e `cliente.barra` receberam senhas individuais no banco remoto, diferentes da senha do Administrativo e da senha inicial da demonstração. As senhas são entregues ao responsável em arquivo privado; não ficam no repositório. A rotação preserva chamados e vínculos e revoga sessões/inscrições push anteriores dessas duas contas. Esse provisionamento remoto não altera as senhas da instalação local.
 

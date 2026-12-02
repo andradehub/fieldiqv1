@@ -8,7 +8,7 @@ O projeto deve permanecer reproduzível e documentado no GitHub. As mudanças pr
 2. Identifique o problema concreto, a regra de negócio e os perfis afetados.
 3. Leia as partes correspondentes do README e do código. A documentação deve refletir o comportamento implementado.
 
-Use a branch de trabalho existente quando estiver continuando a mesma revisão. Para uma nova branch de desenvolvimento, use o prefixo `codex/`, salvo orientação diferente do responsável.
+Use a branch de trabalho existente quando estiver continuando a mesma revisão. Para uma nova branch de desenvolvimento, use o prefixo `feature/`, salvo orientação diferente do responsável.
 
 ## O que acompanhar uma mudança
 
