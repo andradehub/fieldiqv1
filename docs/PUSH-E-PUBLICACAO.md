@@ -28,6 +28,8 @@ O código de inscrição, envio e recebimento está implementado. A prévia HTTP
 
 ### Ativar e conferir na Vercel
 
+Em uma renomeação de branch, confirme primeiro que o novo deploy utiliza a base de dados esperada e reconhece as sessões existentes. A integração do Neon pode criar uma base isolada para uma nova branch de Preview. Não ative um segundo agendamento nem retire o anterior antes dessa conferência. Veja [Migração de nomes](MIGRACAO-DE-NOMES.md).
+
 1. Aguarde o deploy da branch `desenvolvimento` ficar Ready.
 2. Abra o projeto `andradehub-fieldiqv1` → **Schedules** → **Preview** → branch `desenvolvimento`.
 3. Abra `notificacoes` e use **Run Schedule**. Confira sucesso no histórico e o log `FieldIQ: rotina de notificações concluída`, que contém somente contadores.

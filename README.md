@@ -8,6 +8,8 @@ O projeto faz parte de um TCC. A demonstração usa dados fictícios e pode ser 
 
 **Código atual:** [desenvolvimento](https://github.com/andradehub/fieldiqv1/tree/desenvolvimento). A `main` ainda contém uma versão anterior; consulte as [alterações em revisão](https://github.com/andradehub/fieldiqv1/compare/main...desenvolvimento).
 
+A mudança do nome da branch está em [migração na hospedagem](docs/MIGRACAO-DE-NOMES.md). O domínio público permanece na publicação validada até a conferência do vínculo com a base existente.
+
 ## O que a aplicação oferece
 
 - **Chamados e equipes:** prioridades A, B e C, responsável principal, participantes, histórico e anexos. A supervisão pode incluir técnicos da zona, inclusive antes de existir um responsável.

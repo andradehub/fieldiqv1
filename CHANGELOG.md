@@ -8,6 +8,8 @@ A branch de trabalho passa a se chamar `desenvolvimento`. Links, clone, verifica
 
 A migração é preparada em paralelo, preservando o destino público até a conferência do novo deploy. Domínio, banco, credenciais e histórico de atendimentos são mantidos. Vínculos de ambiente e agendamento da hospedagem precisam acompanhar a nova branch. Commits anteriores não são reescritos por essa mudança de nomenclatura.
 
+A nova publicação passou nos checks e no health, mas não reconheceu uma sessão criada no destino anterior. A troca do alias foi revertida: o destino anterior voltou a reconhecer a mesma sessão. A integração possui ações de banco para Preview; a documentação do provedor explica que elas injetam conexões de bases isoladas por branch. O vínculo da base precisa ser conferido no Neon antes de outra troca. A branch antiga e seu agendamento ativo foram preservados; o agendamento novo continua inativo. Esses limites estão em [Migração de nomes](docs/MIGRACAO-DE-NOMES.md).
+
 ## 2026-12-02 — documentação organizada e verificações do repositório
 
 O README concentrava instalação, regras, API e relatos de revisão em quase 700 linhas. A apresentação foi reescrita e o detalhamento reunido em guias de funcionalidades, instalação, arquitetura, API e testes. Os diagramas foram preservados e o modelo de dados atualizado com acompanhamento do cliente e peças. O caminho antigo da arquitetura aponta para o guia atual.
