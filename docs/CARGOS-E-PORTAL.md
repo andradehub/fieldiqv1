@@ -13,7 +13,7 @@ O catálogo usa funções documentadas por empresas do setor e as nomenclaturas 
 
 As listas são separadas por perfil em `core/jobs.js`, compartilhado entre interface e API. Técnico, supervisor, Administrativo e cliente determinam as permissões. O cargo selecionado descreve o vínculo e não concede acesso extra. Um estagiário de campo utiliza o perfil técnico; não se presume qualificação para procedimentos físicos a partir do cargo.
 
-Novos cadastros exigem um cargo do perfil escolhido. Cargos antigos podem permanecer ao editar um registro sem mudar seu perfil; isso preserva o histórico. Migrações mantêm nomenclaturas da origem. Novas opções não são criadas digitando texto livre no formulário.
+Novos cadastros exigem um cargo do perfil escolhido. Cargos antigos podem permanecer ao editar um registro sem mudar seu perfil; isso preserva o histórico e as nomenclaturas já gravadas. Novas opções não são criadas digitando texto livre no formulário.
 
 ## Cadastro e rascunho
 
@@ -26,6 +26,8 @@ Os rascunhos não são gravados em localStorage, arquivos ou banco; uma saída d
 Miniaturas usam enquadramento proporcional, sem cortar a imagem para preencher o cartão. O botão **Ampliar imagem** abre um visualizador dentro da aplicação, com imagem completa, ampliação/redução e rolagem quando necessário. O download continua opcional. O visualizador usa a mesma rota autenticada e o mesmo escopo de zona dos anexos.
 
 ## Atendimento em equipe
+
+Na Visão geral, o supervisor/Administrativo seleciona técnicos ativos da zona. Sem responsável, a primeira inclusão define o principal; com responsável, adiciona participante. Ambas registram autoria e horário, inclusive em atendimento já iniciado. Gestão de usuários é exclusiva do Administrativo: supervisor consulta contatos sem CPF ou login.
 
 O responsável principal continua no chamado. Outros técnicos ativos da mesma zona podem escolher **Participar do atendimento**, inclusive colaboradores com cargo de estagiário de campo. A Visão geral mostra a equipe e seus cargos.
 
@@ -57,21 +59,17 @@ Fluxo:
 
 1. O cliente informa elevador, título e descrição. O servidor registra a abertura e deixa a solicitação aguardando triagem.
 2. O supervisor da zona, ou o Administrativo, recebe a solicitação em **Solicitações de clientes**.
-3. A triagem define prioridade, classificação, SLA e responsável. Aceitar cria um único chamado; retornar exige justificativa visível ao cliente.
+3. A triagem permite revisar título/descrição e definir prioridade, classificação, SLA e responsável. Relato original preservado; a versão revisada é gravada separadamente. Aceitar cria um único chamado; retornar exige justificativa visível ao cliente.
 4. A abertura original da solicitação é preservada no chamado: o tempo aguardando triagem não é apagado do SLA. O aceite tem seu próprio horário.
-5. O cliente acompanha o status e a conclusão no portal, sem acesso ao diagnóstico interno, equipe técnica ou anexos internos.
+5. O cliente acompanha aceite, início e conclusão e consulta nome, cargo, telefone e e-mail profissionais do responsável e dos participantes atuais dos próprios chamados. Não acessa diretório geral, CPF, login, diagnóstico, solução interna ou anexos internos. Anotações técnicas posteriores não substituem a descrição pública da triagem.
 6. Enquanto aguarda triagem, pode enviar **Lembrar a empresa**, com intervalo de uma hora entre lembretes. O lembrete e seu horário aparecem no painel interno. Não são enviados e-mails, WhatsApp ou notificações push.
 
 O acesso local fictício é `cliente.barra`, senha `tk2026`, vinculado ao local demonstrativo da Barra. Acesso rápido com senha conhecida é exclusivo do modo local de demonstração; o modo remoto usa a senha de demonstração configurada no servidor.
 
-## Arquivo de demonstração
+## Peças solicitadas
 
-`fieldiqarchives/public/demonstracao-fieldiq.json` pode ser baixado em **Administrativo → Importar dados → Migrar cadastros e histórico → Baixar base fictícia com equipes e fotos**.
+A aba do chamado registra nome livre e quantidade de várias peças, com autoria e horário. Responsável, participantes e gestão podem adicionar/remover itens em chamados ativos, com histórico. Não equivale a compra ou uso confirmado. Integração com logística, compras e estoque é futura. Esses registros são internos e não compõem o acompanhamento do cliente.
 
-Inclui 10 zonas, 40 colaboradores, 20 locais, 40 elevadores, 160 chamados, 280 registros de histórico, 40 participações adicionais e 160 períodos de trabalho. Os perfis incluem supervisores, técnicos de diferentes níveis e estagiários de campo, com nomes, CPFs sintéticos, contatos reservados para exemplo e datas de admissão. As fotos de perfil são **avatares ilustrados gerados localmente**, não retratos de pessoas reais.
+## Dados de demonstração
 
-Entre os chamados há casos resolvidos dentro e fora do SLA, chamados abertos, atendimentos pausados e recorrência no mesmo elevador. Os períodos encerrados da origem são preservados, sem inventar atividade em execução.
-
-Para importar, entre como Administrativo, selecione o arquivo, valide e confirme. O pacote foi preparado para coexistir com a demonstração inicial: reutiliza as zonas e cria matrículas, locais, equipamentos e chamados com identificadores próprios. O reenvio não duplica registros. Colaboradores importados ficam inativos; para testar um login deles, o Administrativo precisa ativá-lo e definir uma senha. O arquivo não é importado automaticamente na base do usuário.
-
-`scripts/generate-demo.mjs` permite regenerar o arquivo; as datas de referência são fixas para manter o teste reproduzível. Não altere uma origem já importada para sobrescrever registros: use as telas de edição ou uma origem nova para outro conjunto fictício.
+A versão final utiliza a base fictícia inicial gerada pelo servidor e preserva os registros já existentes. A importação de arquivos e seu pacote adicional foram retirados do escopo em 26/11/2026. Nenhuma conta, foto ou chamado já gravado é removido por essa decisão. Novos colaboradores e equipamentos são cadastrados pelas telas próprias.

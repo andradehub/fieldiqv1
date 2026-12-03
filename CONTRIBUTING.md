@@ -8,7 +8,7 @@ O projeto deve permanecer reproduzível e documentado no GitHub. As mudanças pr
 2. Identifique o problema concreto, a regra de negócio e os perfis afetados.
 3. Leia as partes correspondentes do README e do código. A documentação deve refletir o comportamento implementado.
 
-Use a branch de trabalho existente quando estiver continuando a mesma revisão. Para uma nova branch de desenvolvimento, use o prefixo `codex/`, salvo orientação diferente do responsável.
+Use a branch de trabalho existente quando estiver continuando a mesma revisão. Para uma nova branch de desenvolvimento, use o prefixo `feature/`, salvo orientação diferente do responsável.
 
 ## O que acompanhar uma mudança
 
@@ -56,7 +56,7 @@ Para uma correção pequena, o corpo pode ser curto. Não substitua a justificat
 | Interface | Fluxos afetados, responsividade e acessibilidade apropriadas ao escopo. |
 | Build/configuração | Gerar/verificar o artefato ou configuração alterada; separar teste local de validação em nuvem. |
 
-Os comandos disponíveis e as dependências dos testes de navegador estão no [README](README.md#testes-e-verificações).
+Os comandos e as dependências dos testes de navegador estão no [guia de testes](docs/TESTES.md). Antes de enviar uma mudança, execute também `node scripts/check-repository.mjs` para conferir caminhos privados e links locais. O workflow do GitHub repete as verificações de código e usa Gitleaks para procurar segredos; não recebe credenciais da aplicação.
 
 ## Publicar e conferir
 
@@ -74,5 +74,7 @@ Não use força nem reescreva o histórico compartilhado para acrescentar justif
 São versionados: fontes, migrações SQL, scripts, testes, manifestos/lockfile de dependências, configuração reproduzível, documentação e dados **fictícios** de exemplo.
 
 Permanecem locais ou no ambiente privado: `node_modules/`, `.env` e segredos, `.fieldiq/`, banco em uso, sessões, cópias de segurança, registros reais de pessoas, resultados privados de testes e credenciais de implantação. A pasta `public/` da raiz é gerada pelo build; o frontend-fonte está em `fieldiqarchives/public/`.
+
+Evite adicionar credenciais mesmo em exemplos ou testes. Use valores claramente fictícios e ambientes isolados. Se encontrar uma credencial real no Git, siga o [SECURITY.md](SECURITY.md); remover a linha não revoga o acesso.
 
 Um push publica o código na branch. Integração à `main` e implantação da aplicação são ações distintas e devem respeitar o escopo solicitado. Atualize a indicação da versão funcional no README quando a revisão for incorporada ou a branch de referência mudar.
