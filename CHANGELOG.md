@@ -6,9 +6,9 @@ Este histórico registra o problema que motivou cada entrega e seu efeito na apl
 
 A branch de trabalho passa a se chamar `desenvolvimento`. Links, clone, verificação automática, proposta de proteção e instruções de publicação acompanham esse nome. O teste de independência de provedor usa nomes genéricos para configurações antigas. As regras da aplicação e o banco permanecem os mesmos.
 
-A migração é preparada em paralelo, preservando o destino público até a conferência do novo deploy. Domínio, banco, credenciais e histórico de atendimentos são mantidos. Vínculos de ambiente e agendamento da hospedagem precisam acompanhar a nova branch. Commits anteriores não são reescritos por essa mudança de nomenclatura.
+A migração foi preparada em paralelo. Domínio, banco, credenciais e histórico de atendimentos foram preservados. Vínculos de ambiente e agendamento da hospedagem acompanham a nova branch. Commits anteriores não foram reescritos por essa mudança de nomenclatura.
 
-A nova publicação passou nos checks e no health, mas não reconheceu uma sessão criada no destino anterior. A troca do alias foi revertida: o destino anterior voltou a reconhecer a mesma sessão. A integração possui ações de banco para Preview; a documentação do provedor explica que elas injetam conexões de bases isoladas por branch. O vínculo da base precisa ser conferido no Neon antes de outra troca. A branch antiga e seu agendamento ativo foram preservados; o agendamento novo continua inativo. Esses limites estão em [Migração de nomes](docs/MIGRACAO-DE-NOMES.md).
+A primeira publicação passou no health, mas não reconheceu uma sessão do destino anterior; a troca do alias foi revertida. A integração havia associado a nova branch a uma base isolada, com 177 chamados, enquanto a base em uso tinha 179. Após autorização, a base isolada recebeu outro nome e a base existente passou a `preview/desenvolvimento`, mantendo IDs e endpoints. A nova prévia reconheceu sessões anteriores de Cliente, Técnico, Supervisor e Administrativo, com os mesmos registros. A configuração de push manteve chave pública e inscrições; a invocação do novo agendamento terminou com sucesso. O domínio passou ao destino validado e a agenda anterior foi desativada. Procedimento e evidências em [Migração de nomes](docs/MIGRACAO-DE-NOMES.md).
 
 ## 2026-12-02 — documentação organizada e verificações do repositório
 
