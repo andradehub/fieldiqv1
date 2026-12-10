@@ -1,4 +1,5 @@
 import {registerPartRoutes} from './parts.mjs';
+import {registerDemoLogin} from './demo-login.mjs';
 import {registerPushRoutes} from './push.mjs';
 import {registerNotificationJobRoute} from './notification-jobs.mjs';
 import {registerNotificationRoutes,notifyAssignment} from './notifications.mjs';
@@ -94,7 +95,7 @@ export async function exportDomainSQL(db, user={role:'administrativo'}) {
   return sql + 'COMMIT;\n';
 }
 
-export function createApp(db,{pushSend}={}) {
+export function createApp(db,{pushSend,quickDemo=process.env.DEMO_QUICK_LOGIN==='1'||db.kind==='PostgreSQL local (PGlite)'}={}) {
   const app = express();
   if (process.env.NODE_ENV === 'production') app.set('trust proxy',1);
   app.disable('x-powered-by');
@@ -117,7 +118,15 @@ export function createApp(db,{pushSend}={}) {
   app.use('/api',api);
   const cookieOptions = {httpOnly:true,sameSite:'lax',secure:process.env.NODE_ENV === 'production',path:'/',maxAge:12*3600000};
   api.get('/health',(_req,res) => res.json({ok:true}));
-  api.get('/config',(_req,res) => res.json({push_configuravel:true,notificacoes:true,demo:db.demo,quickDemo:db.demo && db.kind === 'PostgreSQL local (PGlite)'}));
+  const demoEnabled=Boolean(db.demo&&quickDemo);
+  api.get('/config',(_req,res) => res.json({push_configuravel:true,notificacoes:true,demo:db.demo,quickDemo:demoEnabled}));
+  async function issueSession(res,person){
+    const token = newToken();
+    await db.query('DELETE FROM sessoes WHERE expira_em < now()');
+    await db.query("INSERT INTO sessoes VALUES ($1,$2,now()+interval '12 hours')",[hashToken(token),person.matricula]);
+    res.cookie('fieldiq_session',token,cookieOptions).json({user:publicPerson(person)});
+  }
+  registerDemoLogin(api,db,{enabled:demoEnabled,issueSession});
   const attempts = new Map();
   api.post('/auth/login', async (req,res) => {
     const key = req.ip;
@@ -134,10 +143,7 @@ export function createApp(db,{pushSend}={}) {
       throw new ApiError(401,'Usuário ou senha inválidos.');
     }
     attempts.delete(key);
-    const token = newToken();
-    await db.query('DELETE FROM sessoes WHERE expira_em < now()');
-    await db.query("INSERT INTO sessoes VALUES ($1,$2,now()+interval '12 hours')",[hashToken(token),person.matricula]);
-    res.cookie('fieldiq_session',token,cookieOptions).json({user:publicPerson(person)});
+    await issueSession(res,person);
   });
   api.use(async (req,_res,next) => {
     const token = readToken(req);

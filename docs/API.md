@@ -9,8 +9,9 @@ Todas as rotas abaixo usam o prefixo `/api`. A sessão é um cookie `fieldiq_ses
 | Método e rota | Função |
 | --- | --- |
 | `GET /health` | Estado básico da API; não representa uma verificação completa do banco. |
-| `GET /config` | Indicar modo demonstrativo e disponibilidade de acessos rápidos locais. |
+| `GET /config` | Indicar modo demonstrativo e disponibilidade dos acessos rápidos. |
 | `POST /auth/login` | Autenticar `login` e `senha` de uma conta ativa. |
+| `POST /auth/demo` | Com os atalhos habilitados, recebe `login` de uma das seis contas fictícias predefinidas e cria uma sessão normal, sem enviar senha ao navegador. Recusa contas arbitrárias, desativadas ou com identidade/perfil divergente. Limite de 60 tentativas por IP a cada 15 minutos por instância. |
 | `POST /auth/logout` | Invalidar a sessão autenticada. |
 | `GET /bootstrap` | Dados internos autorizados; para cliente, retorna indicação de uso do portal. |
 

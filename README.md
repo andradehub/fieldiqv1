@@ -6,6 +6,8 @@ O FieldIQ reúne solicitações de clientes, atendimento em campo e acompanhamen
 
 O projeto faz parte de um TCC. A demonstração usa dados fictícios e pode ser acessada pela [área da equipe](https://fieldiq-tcc.vercel.app) ou pelo [portal do cliente](https://fieldiq-tcc.vercel.app/cliente.html), com uma conta autorizada. Não é necessário ter conta na Vercel.
 
+Para a apresentação, a tela de login oferece **Acessos de demonstração**: Técnico e Supervisor da Barra/Niterói, Administrativo / RH e Cliente. Selecione um perfil para entrar sem digitar senha; o Cliente segue para seu portal. Para trocar, saia da conta e escolha outro perfil. Esses acessos são compartilhados e permitem as ações do respectivo perfil sobre os dados fictícios.
+
 **Branch padrão e de trabalho:** [desenvolvimento](https://github.com/andradehub/fieldiqv1/tree/desenvolvimento). A `main` preserva uma versão anterior; consulte as [alterações em revisão](https://github.com/andradehub/fieldiqv1/compare/main...desenvolvimento).
 
 A demonstração publicada acompanha `desenvolvimento`, com a mesma base e o mesmo endereço. A [migração de nomes](docs/MIGRACAO-DE-NOMES.md) registra como os dados e as sessões foram conferidos.

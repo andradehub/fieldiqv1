@@ -27,8 +27,8 @@ export function renderLogin(){
         <button class="button button--brand button--full" id="login-submit" type="submit">Entrar na plataforma</button>
       </form>
       ${state.config.quickDemo?`<details class="demo-access" open><summary>Acessos de demonstração</summary><p>Dados fictícios para conhecer a plataforma.</p><div class="demo-grid">
-        ${[['tecnico.capital','Técnico','Capital · Barra'],['tecnico.interior','Técnico','Interior · Niterói'],['supervisor.capital','Supervisor','Capital · Barra'],['supervisor.interior','Supervisor','Interior · Niterói'],['administrativo','Administrativo / RH','Todas as zonas']].map(([login,role,zone])=>`<button type="button" class="demo-button" data-action="demo-login" data-login="${login}">${icon(role==='Supervisor'?'UserRoundCog':'Wrench',18)}<span><strong>${role}</strong><small>${zone}</small></span></button>`).join('')}
-      </div><p class="demo-password">Senha local: <code>tk2026</code></p></details>`:''}
+        ${[['tecnico.capital','Técnico','Capital · Barra','Wrench'],['tecnico.interior','Técnico','Interior · Niterói','Wrench'],['supervisor.capital','Supervisor','Capital · Barra','UserRoundCog'],['supervisor.interior','Supervisor','Interior · Niterói','UserRoundCog'],['administrativo','Administrativo / RH','Todas as zonas','Users'],['cliente.barra','Cliente','Portal · Barra','Building2']].map(([login,role,zone,name])=>`<button type="button" class="demo-button" data-action="demo-login" data-login="${login}">${icon(name,18)}<span><strong>${role}</strong><small>${zone}</small></span></button>`).join('')}
+      </div><p class="demo-password">Selecione um perfil para entrar sem digitar senha. Ambiente compartilhado com dados fictícios.</p></details>`:''}
       <a class="client-portal-link" href="/cliente.html">Acessar o portal do cliente</a><div class="login-security">${icon('ShieldCheck',15)}<span>Acesso para equipes de campo e gestão</span></div>
     </div></div>
   </section>`;

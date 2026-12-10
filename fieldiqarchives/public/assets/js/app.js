@@ -170,8 +170,8 @@ function showLogin(){
   $('login-root').hidden=false;
   $('login-root').innerHTML=renderLogin();
 }
-async function enterAccount(login,password){
-  const data=await api('/auth/login',{method:'POST',body:{login,senha:password}});
+async function enterAccount(login,password,{demo=false}={}){
+  const data=await api(demo?'/auth/demo':'/auth/login',{method:'POST',body:demo?{login}:{login,senha:password}});
   if(data.user.role==='cliente'){location.assign('/cliente.html');return;}
   await reloadData();
   $('login-root').hidden=true;$('app-shell').hidden=false;
@@ -374,7 +374,7 @@ document.addEventListener('click',event=>{
   if(action==='reload-database'){void loadDatabase();return;}
   if(action==='retry-ai'){void loadSuggestion();return;}
   void execute(target,action,async()=>{
-    if(action==='demo-login'){await enterAccount(target.dataset.login,'tk2026');}
+    if(action==='demo-login'){await enterAccount(target.dataset.login,undefined,{demo:true});}
     else if(action==='logout'){await pushController.logout();if(state.user)await api('/auth/logout',{method:'POST'});showLogin();}
     else if(action==='ticket-add-member'){
       const c=state.ui.ticket.record,matricula=$('ticket-member')?.value;

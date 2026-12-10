@@ -19,7 +19,7 @@ function render(){
  <section class="panel client-assets"><h2>Meus locais e elevadores</h2><div>${data.locais.map(l=>`<article><h3>${esc(l.nome)}</h3><p>${esc(l.endereco)}</p><ul>${data.elevadores.filter(e=>e.local_id===l.id).map(e=>`<li>${icon('Building2',17)}<span><strong>${esc(e.codigo)}</strong><small>${esc(e.modelo)}</small></span></li>`).join('')}</ul></article>`).join('')||'<p>Nenhum local vinculado. Solicite o vínculo ao Administrativo da empresa.</p>'}</div></section></div>`;
 }
 async function refresh(){const current=data?.user.matricula;openRequests=new Set([...root.querySelectorAll('[data-request-details][open]')].map(n=>n.dataset.requestDetails));const next=await api('/portal/bootstrap');if(current&&data?.user.matricula!==current)return;data=next;if(!current){const first=data.solicitacoes.find(s=>s.status==='aceita');if(first)openRequests.add(String(first.id));}render();}
-async function enter(login,senha){const result=await api('/auth/login',{method:'POST',body:{login,senha}});if(result.user.role!=='cliente'){location.assign('/');return;}draft={};await refresh();}
+async function enter(login,senha,{demo=false}={}){const result=await api(demo?'/auth/demo':'/auth/login',{method:'POST',body:demo?{login}:{login,senha}});if(result.user.role!=='cliente'){location.assign('/');return;}draft={};await refresh();}
 async function run(trigger,callback){if(busy)return;busy=true;if(trigger)trigger.disabled=true;try{await callback();}catch(error){if(error.status===401){draft={};loginView('Entre novamente para continuar.');}else{const form=trigger?.closest('form'),node=form?.querySelector('[data-error]');if(node){node.textContent=error.message;node.hidden=false;}else toast(error.message);}}finally{busy=false;if(trigger?.isConnected)trigger.disabled=false;}}
 document.addEventListener('submit',event=>{
  const form=event.target;if(!form.dataset.clientForm)return;event.preventDefault();if(!form.reportValidity())return;
@@ -33,7 +33,7 @@ document.addEventListener('change',event=>{if(event.target.closest('[data-client
 document.addEventListener('click',event=>{
  const target=event.target.closest('[data-action]');if(!target)return;
  void run(target,async()=>{
-  if(target.dataset.action==='client-demo')await enter('cliente.barra','tk2026');
+  if(target.dataset.action==='client-demo')await enter('cliente.barra',undefined,{demo:true});
   else if(target.dataset.action==='client-logout'){await api('/auth/logout',{method:'POST'});draft={};loginView();}
   else if(target.dataset.action==='client-refresh')await refresh();
   else if(target.dataset.action==='client-reminder'){await api('/portal/solicitacoes/'+target.dataset.id+'/lembrete',{method:'POST'});await refresh();toast('Lembrete registrado no painel da empresa.');}

@@ -2,6 +2,8 @@
 
 O FieldIQ é um protótipo acadêmico de gestão de chamados. A demonstração publicada utiliza dados fictícios. Informações sobre autenticação, permissões e proteção dos dados estão em [Segurança e privacidade](docs/SEGURANCA-E-PRIVACIDADE.md).
 
+A demonstração para apresentação oferece entrada sem senha em seis contas fictícias fixas, inclusive Administrativo / RH. Isso permite aos visitantes usar as ações desses perfis no ambiente compartilhado; não representa controle de acesso para uma operação real. No banco remoto, o recurso exige `DEMO_MODE=1` e `DEMO_QUICK_LOGIN=1`. Não o habilite com dados reais. O servidor mantém a lista de contas permitidas e emite sessões normais; nenhuma senha é entregue ao navegador.
+
 ## Comunicar uma vulnerabilidade
 
 Use [Security → Advisories → Report a vulnerability](https://github.com/andradehub/fieldiqv1/security/advisories/new) quando o relato privado estiver habilitado. Se a opção não aparecer, solicite ao mantenedor um canal privado antes de compartilhar os detalhes. Ainda não há e-mail público específico nem prazo de resposta estabelecido.

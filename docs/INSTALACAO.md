@@ -125,6 +125,7 @@ Na Vercel, a interface estática e a API usam a raiz do repositório. O banco pr
    Na integração Neon, o prefixo `DATABASE` gera `DATABASE_URL`. Separe o banco de Preview do ambiente de produção. As variáveis `DEMO_MODE`/`DEMO_PASSWORD` da demonstração devem ficar restritas ao ambiente/branch destinado aos testes.
 4. Não use o disco efêmero de uma função serverless como armazenamento PGlite.
 5. Para demonstração, configure `DEMO_MODE=1` e uma `DEMO_PASSWORD` própria. Para base sem preenchimento fictício, use `DEMO_MODE=0` e provisione o primeiro Administrativo no mesmo banco.
+   Para exibir os botões de acesso sem senha na demonstração remota, configure também `DEMO_QUICK_LOGIN=1` e publique novamente. Restrinja essa variável ao ambiente/branch da apresentação. Sem ela, o banco remoto mantém apenas o login convencional. Os atalhos só funcionam com o modo demonstrativo ativo e são limitados às contas fictícias predefinidas; não ativam contas arbitrárias nem alteram senhas. Na demonstração local, os atalhos ficam disponíveis por padrão.
 6. Confira permissões e dados de demonstração antes de usar o ambiente publicado.
 7. Depois de publicar, valide login, isolamento de clientes/zonas, triagem, trabalho em equipe, anexos, encerramento e persistência.
 

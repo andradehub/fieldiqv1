@@ -2,6 +2,8 @@
 
 Documento técnico para explicar as medidas implementadas no protótipo. Os testes usam bases fictícias isoladas. A proteção precisa ser avaliada também no ambiente em que a aplicação for publicada.
 
+Na demonstração pública, os botões de apresentação dão acesso sem senha a seis contas fictícias predefinidas, inclusive Administrativo. Os visitantes podem executar as ações desses perfis sobre os registros compartilhados. Essa escolha é exclusiva da apresentação: em uma implantação real, mantenha os atalhos desabilitados e utilize contas individuais. No banco remoto, o servidor exige tanto modo demonstrativo quanto `DEMO_QUICK_LOGIN=1`, confere matrícula/login/perfil/estado ativo e aplica as permissões de zona em cada requisição. As senhas continuam privadas e o login convencional permanece disponível.
+
 ## DevTools e autorização
 
 O usuário consegue inspecionar a interface e repetir requisições pelo DevTools. A segurança depende de o servidor verificar cada pedido: a sessão identifica a pessoa no banco, e as regras usam esse perfil e sua zona. Alterar HTML, esconder/mostrar botões ou enviar `role: administrativo` no corpo de uma requisição não modifica a conta autenticada.

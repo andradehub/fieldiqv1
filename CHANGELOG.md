@@ -2,6 +2,14 @@
 
 Este histórico registra o problema que motivou cada entrega e seu efeito na aplicação. Os commits publicados mantêm seus identificadores; as explicações abaixo complementam suas mensagens.
 
+## 2026-12-10 — acesso direto aos perfis de demonstração
+
+**Motivo:** os botões existentes só apareciam na instalação local e exigiam sua senha padrão, dificultando a apresentação da versão hospedada.
+
+**Alteração:** a demonstração remota pode habilitar `DEMO_QUICK_LOGIN=1` junto de `DEMO_MODE=1`. Seis botões entram nas contas fictícias fixas de Técnico/Supervisor da Barra e de Niterói, Administrativo / RH e Cliente, com encaminhamento ao portal. O servidor emite a sessão sem divulgar ou alterar senhas; confere conta ativa e identidade predefinida e limita tentativas. O login convencional e as permissões por zona permanecem disponíveis. Documentação explicita o acesso público aos perfis fictícios e a exclusão desse recurso de instalações com dados reais.
+
+**Verificação:** 63 testes aprovados, sintaxe de 59 arquivos e build. A suíte de navegador conferiu os seis perfis em 320/1440 px, o botão do portal e o login em 320/390/834/1440 px, sem cortes, erros de página ou violações nos scans axe. Os testes da API cobrem bloqueio fora da demonstração, contas arbitrárias/inativas, origem externa, limite de tentativas, sessão, logout e isolamento por zona. Testes de navegador em Edge; não equivalem a um teste físico no iPhone.
+
 ## 2026-12-02 — nomes próprios do projeto
 
 A branch de trabalho passa a se chamar `desenvolvimento`. Links, clone, verificação automática, proposta de proteção e instruções de publicação acompanham esse nome. O teste de independência de provedor usa nomes genéricos para configurações antigas. As regras da aplicação e o banco permanecem os mesmos.
