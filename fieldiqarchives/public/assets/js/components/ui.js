@@ -1,6 +1,7 @@
 import {esc,initials,remaining,fmtDate,dueAt} from '../core/format.js';
+import {PRIORITIES,priorityCode} from '../core/priorities.js';
 export const STATUS={aberto:'Aberto',em_andamento:'Em andamento',resolvido:'Resolvido',cancelado:'Cancelado'};
-export const PRIORITIES={baixa:'Baixa',media:'Média',alta:'Alta',critica:'Crítica'};
+export {PRIORITIES} from '../core/priorities.js';
 export const WORKS={obra_nova:'Obra nova',mod_integral:'Modificação integral',mod_parcial:'Modificação parcial'};
 export function icon(name,size=20){
   const node=window.lucide?.icons[name]??window.lucide?.icons.Circle;
@@ -9,6 +10,10 @@ export function icon(name,size=20){
   return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+paths+'</svg>';
 }
 export const brandMark=()=>'<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="7" y="6" width="18" height="21" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 7v19M11 13l2-2 2 2M17 20l2 2 2-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+export function themeControl(className=''){
+  const dark=document.documentElement.dataset.theme==='dark';
+  return '<button type="button" class="theme-toggle '+className+'" data-theme-toggle aria-pressed="'+dark+'" title="Ativar modo '+(dark?'claro':'escuro')+'">'+icon('Moon',19).replace('<svg','<svg class="theme-moon"')+icon('Sun',19).replace('<svg','<svg class="theme-sun"')+'<span>Modo escuro</span></button>';
+}
 export function avatar(person,size='medium'){
   const content=person?.foto?'<img src="'+esc(person.foto)+'" alt="">':esc(initials(person?.nome));
   return '<span class="avatar avatar--'+size+'">'+content+'</span>';
@@ -17,7 +22,7 @@ export function badge(label,tone='neutral',name=''){
   return '<span class="badge badge--'+tone+'">'+(name?icon(name,14):'')+esc(label)+'</span>';
 }
 export const statusBadge=status=>badge(STATUS[status]??status,({aberto:'blue',em_andamento:'amber',resolvido:'green',cancelado:'neutral'})[status],({aberto:'CircleDashed',em_andamento:'Clock3',resolvido:'CircleCheck',cancelado:'CircleOff'})[status]);
-export const priorityBadge=value=>badge(PRIORITIES[value]??value,({baixa:'neutral',media:'neutral',alta:'amber',critica:'red'})[value],value==='critica'?'TriangleAlert':'');
+export function priorityBadge(value){const code=priorityCode(value);return badge(PRIORITIES[code]??'Não informada',({A:'red',B:'amber',C:'neutral'})[code],code==='A'?'TriangleAlert':'');}
 export const workBadge=value=>badge(WORKS[value]??value,'purple');
 export function slaBadge(ticket){
   if(ticket.status==='cancelado')return badge('Cancelado','neutral');

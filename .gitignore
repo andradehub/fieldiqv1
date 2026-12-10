@@ -7,3 +7,15 @@ test-results/
 *.log
 .vercel/
 /public/
+*.pem
+*.key
+*.p12
+*.pfx
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.backup
+backups/
+backup/
+results.sarif

@@ -1,3 +1,4 @@
+import {priorityCode} from '../core/priorities.js';
 import {state,isSupervisor,regionName,personName,zoneName,isOnTicket} from '../core/state.js';
 import {esc,average,fmtTime,percent,fmtNumber,currentPeriod,attentionScore,weekKey} from '../core/format.js';
 import {icon,heading,button,metricCard,panelHeader,statusBadge,priorityBadge,emptyState,avatar} from '../components/ui.js';
@@ -27,7 +28,7 @@ export function renderDashboard(){
       ${metricCard('Tempo de resolução',fmtTime(average(resolved.map(c=>c.tempo_resolucao_min).filter(n=>n!=null))),'Média entre abertura e encerramento',{name:'Timer',tone:'orange'})}
       ${metricCard('Taxa de resolução',rate==null?'—':rate+'%',resolved.length+' resolvidos de '+active.length+' chamados válidos',{name:'CircleCheck',action:'quick-filter',attrs:'data-filter="resolved"'})}
     </div>
-    <div class="attention-strip">${alert('TriangleAlert','críticos pendentes',pending.filter(c=>c.prioridade==='critica').length,'critical','red')}${alert('ClockAlert','fora do prazo',pending.filter(c=>c.sla_vencido).length,'sla','amber')}${alert('UserRound','sem responsável',pending.filter(c=>!c.tecnico).length,'unassigned','neutral')}<span class="period-note">Aberturas no período selecionado</span></div>
+    <div class="attention-strip">${alert('TriangleAlert','pendentes de prioridade A',pending.filter(c=>priorityCode(c.prioridade)==='A').length,'critical','red')}${alert('ClockAlert','fora do prazo',pending.filter(c=>c.sla_vencido).length,'sla','amber')}${alert('UserRound','sem responsável',pending.filter(c=>!c.tecnico).length,'unassigned','neutral')}<span class="period-note">Aberturas no período selecionado</span></div>
     <div class="dashboard-charts">
       <section class="panel">${panelHeader('Evolução dos atendimentos','Aberturas e conclusões dos chamados selecionados',`<div class="chart-key"><span><i class="key-purple"></i>Abertos</span><span><i class="key-orange"></i>Concluídos</span></div>`)}<div class="trend-chart"><canvas id="chart-trend" role="img" aria-label="Gráfico semanal de aberturas e conclusões de chamados"></canvas></div></section>
       <section class="panel">${panelHeader('Situação dos chamados',selected.length+' registros no período')}<div class="status-chart"><div class="status-chart__canvas"><canvas id="chart-status" role="img" aria-label="Distribuição dos chamados por status"></canvas><div class="chart-center"><strong>${selected.length}</strong><span>chamados</span></div></div><div class="status-legend">${[['aberto','Abertos','blue'],['em_andamento','Em andamento','orange'],['resolvido','Resolvidos','green'],['cancelado','Cancelados','gray']].map(([s,label,color])=>`<div><span><i class="key-${color}"></i>${label}</span><strong>${selected.filter(c=>c.status===s).length}</strong></div>`).join('')}</div></div></section>
@@ -49,18 +50,19 @@ export function mountCharts(){
   for(const c of selected){add(c.aberto_em,'open');if(c.status==='resolvido'&&c.resolvido_em)add(c.resolvido_em,'closed');}
   const sorted=[...weeks].sort(([a],[b])=>a.localeCompare(b));
   window.Chart.defaults.font.family='Inter, sans-serif';
-  window.Chart.defaults.color='#647188';
+  const styles=getComputedStyle(document.documentElement),color=name=>styles.getPropertyValue(name).trim();
+  window.Chart.defaults.color=color('--muted');
   trendChart=new window.Chart(document.getElementById('chart-trend'),{
     type:'bar',
     data:{labels:sorted.map(([w])=>w.slice(8)+'/'+w.slice(5,7)),datasets:[
-      {label:'Abertos',data:sorted.map(([,v])=>v.open),backgroundColor:'#7000bd',borderRadius:4,maxBarThickness:24},
+      {label:'Abertos',data:sorted.map(([,v])=>v.open),backgroundColor:color('--brand'),borderRadius:4,maxBarThickness:24},
       {label:'Concluídos',data:sorted.map(([,v])=>v.closed),backgroundColor:'#ff5f00',borderRadius:4,maxBarThickness:24}
     ]},
-    options:{animation:false,responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#242033',padding:12}},scales:{x:{grid:{display:false},border:{display:false},ticks:{font:{size:11},maxRotation:0}},y:{beginAtZero:true,grid:{color:'#eff1f6'},border:{display:false,dash:[4,4]},ticks:{stepSize:1,font:{size:11},padding:9}}}}
+    options:{animation:false,responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#242033',padding:12}},scales:{x:{grid:{display:false},border:{display:false},ticks:{font:{size:11},maxRotation:0}},y:{beginAtZero:true,grid:{color:color('--divider')},border:{display:false,dash:[4,4]},ticks:{stepSize:1,font:{size:11},padding:9}}}}
   });
   statusChart=new window.Chart(document.getElementById('chart-status'),{
     type:'doughnut',
-    data:{labels:['Abertos','Em andamento','Resolvidos','Cancelados'],datasets:[{data:['aberto','em_andamento','resolvido','cancelado'].map(s=>selected.filter(c=>c.status===s).length),backgroundColor:['#4987e2','#ff8c48','#24976a','#b8bfcc'],borderWidth:4,borderColor:'#fff',hoverOffset:2,borderRadius:3}]},
+    data:{labels:['Abertos','Em andamento','Resolvidos','Cancelados'],datasets:[{data:['aberto','em_andamento','resolvido','cancelado'].map(s=>selected.filter(c=>c.status===s).length),backgroundColor:['#4987e2','#ff8c48','#24976a','#b8bfcc'],borderWidth:4,borderColor:color('--surface'),hoverOffset:2,borderRadius:3}]},
     options:{animation:false,responsive:true,maintainAspectRatio:false,cutout:'78%',plugins:{legend:{display:false}}}
   });
 }
