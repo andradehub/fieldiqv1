@@ -22,6 +22,7 @@ A demonstração publicada acompanha `desenvolvimento`, com a mesma base e o mes
 - **Peças solicitadas:** registro de vários itens com nome livre e quantidade, autor e horário. O encaminhamento para logística, compras e estoque fica para uma etapa futura.
 - **Notificações:** central pelo sino, avisos de atribuição, equipe e prazos; Web Push opcional em dispositivos compatíveis.
 - **Administração:** cadastro de usuários, cargos por perfil, vínculos de clientes, locais e equipamentos, consulta de dados e exportação de domínio.
+- **Modo escuro:** disponível no login, no menu da equipe, em Meu perfil → Aparência e no portal do cliente. A escolha fica salva neste navegador e vale para as duas áreas. Sem escolha anterior, acompanha a aparência do dispositivo.
 
 As telas, ações e restrições de cada recurso estão descritas em [Funcionalidades e permissões](docs/FUNCIONALIDADES.md).
 

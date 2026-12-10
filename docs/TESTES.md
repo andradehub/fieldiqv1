@@ -41,6 +41,7 @@ npx playwright install webkit
 | `node test/browser-push.mjs` | Inscrição, service worker e logout, com entrega simulada. |
 | `node test/browser-demo.mjs` | Base ampliada, avatares e consulta por zona. |
 | `node test/browser-demo-login.mjs` | Seis atalhos de apresentação, encaminhamento ao portal, larguras de 320 a 1440 px e acessibilidade do login. |
+| `node test/browser-theme.mjs` | Temas claro/escuro, telas da equipe e cliente, gráficos, teclado, preferência do dispositivo, persistência e sincronização entre abas sem perder rascunhos. |
 | `node test/browser-portal-tracking.mjs` | Acompanhamento, contatos da equipe, triagem revisada e peças solicitadas. |
 
 As verificações já exercitaram telas entre 320 e 1440 pixels, incluindo dimensões de iPhone e tablet, e usam axe para apontar problemas de acessibilidade. As capturas e os relatórios ficam em `test-results/`, fora do Git. Resultados e motivos das entregas são registrados no [CHANGELOG](../CHANGELOG.md).

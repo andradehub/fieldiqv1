@@ -2,6 +2,14 @@
 
 Este histórico registra o problema que motivou cada entrega e seu efeito na aplicação. Os commits publicados mantêm seus identificadores; as explicações abaixo complementam suas mensagens.
 
+## 2026-12-10 — modo escuro na equipe e no portal
+
+**Motivo:** oferecer a primeira opção de aparência solicitada para acessibilidade, mantendo leitura e navegação consistentes também em ambientes escuros.
+
+**Alteração:** alternância claro/escuro no login, no menu da equipe, em Meu perfil → Aparência e no portal do cliente. Sem preferência anterior, acompanha o dispositivo; a escolha fica salva no navegador e sincroniza entre abas. O tema é aplicado antes das folhas de estilo. Cores de superfícies, textos, formulários, etiquetas, detalhes, anexos, notificações e gráficos acompanham a aparência, preservando o roxo/laranja. A troca mantém sessões e rascunhos, funciona por teclado e informa o estado do botão às tecnologias assistivas. Se o armazenamento estiver bloqueado, a alternância continua funcionando na página aberta.
+
+**Verificação:** 66 testes aprovados, sintaxe de 60 arquivos, build e links conferidos. Edge em 320/834/1440 px: 48 scans axe sem violações nos cenários avaliados, incluindo login, telas da equipe, gráficos, detalhes de chamado, cadastro, notificações e portal. Verificadas persistência, troca por teclado, sincronização entre abas sem descartar rascunhos, preferência do sistema e falha de armazenamento. Não houve teste físico em iPhone nem certificação integral de acessibilidade.
+
 ## 2026-12-10 — acesso direto aos perfis de demonstração
 
 **Motivo:** os botões existentes só apareciam na instalação local e exigiam sua senha padrão, dificultando a apresentação da versão hospedada.

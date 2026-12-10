@@ -1,7 +1,7 @@
 import {notificationBell} from './notifications.js';
 import {state,routes,isSupervisor,isAdmin,roleName,regionName,zoneName} from '../core/state.js';
 import {esc} from '../core/format.js';
-import {icon,brandMark,avatar,button,iconButton} from '../components/ui.js';
+import {icon,brandMark,avatar,button,iconButton,themeControl} from '../components/ui.js';
 export function renderLogin(){
   return `<section class="login">
     <div class="login-story">
@@ -17,6 +17,7 @@ export function renderLogin(){
       </div><p class="login-story__footer">FieldIQ · Gestão de manutenção de elevadores</p>
     </div>
     <div class="login-content"><div class="login-card">
+      <div class="login-preferences">${themeControl()}</div>
       <div class="login-mobile-brand brand">${brandMark()}<span>FieldIQ</span></div>
       <p class="eyebrow">BEM-VINDO AO FIELDIQ</p><h2>Acesse sua operação</h2>
       <p class="login-description">Entre com o usuário da sua equipe para continuar.</p>
@@ -38,7 +39,7 @@ export function renderSidebar(){
   const links=section=>Object.entries(routes).filter(([,r])=>!r.hidden&&r.section===section&&(!r.supervisor||isSupervisor())&&(!r.field||['tecnico','supervisor'].includes(state.user.role))).map(([key,r])=>`<a href="#${key}" data-route="${key}" class="nav-link ${state.ui.route===key?'is-active':''}" ${state.ui.route===key?'aria-current="page"':''} aria-label="${r.label}" title="${r.label}">${icon(r.icon,19)}<span>${r.label}</span>${key==='chamados'&&pending?`<span class="nav-count">${pending}</span>`:''}${key==='solicitacoes'&&state.solicitacoes.some(s=>s.status==='aguardando_triagem')?`<span class="nav-count">${state.solicitacoes.filter(s=>s.status==='aguardando_triagem').length}</span>`:''}</a>`).join('');
   return `<a class="brand" href="#dashboard" data-route="dashboard" aria-label="FieldIQ — visão geral">${brandMark()}<span class="brand__words">FieldIQ<span class="sidebar__subtitle">GESTÃO DE OPERAÇÕES</span></span></a>
     <nav class="sidebar-nav">${['Operação','Gestão','Sistema'].map(s=>`<div class="nav-section"><p class="nav-section__label">${s}</p>${links(s)}</div>`).join('')}</nav>
-    <div class="sidebar-context"><div class="sidebar-context__title">${icon('MapPin',16)}Sua equipe</div><p>${esc(isAdmin()?'Todas as zonas':zoneName(state.user.zona_id))}</p></div>
+    ${themeControl('nav-link')}<div class="sidebar-context"><div class="sidebar-context__title">${icon('MapPin',16)}Sua equipe</div><p>${esc(isAdmin()?'Todas as zonas':zoneName(state.user.zona_id))}</p></div>
     <div class="sidebar-account"><button class="sidebar-account__profile" type="button" data-route="perfil">${avatar(state.user)}<span class="sidebar-account__words"><span class="sidebar-account__name">${esc(state.user.nome)}</span><span class="sidebar-account__role">${esc(roleName(state.user.role))}</span></span></button>${iconButton('LogOut','Sair da conta','logout')}</div>`;
 }
 export function renderTopbar(){

@@ -50,18 +50,19 @@ export function mountCharts(){
   for(const c of selected){add(c.aberto_em,'open');if(c.status==='resolvido'&&c.resolvido_em)add(c.resolvido_em,'closed');}
   const sorted=[...weeks].sort(([a],[b])=>a.localeCompare(b));
   window.Chart.defaults.font.family='Inter, sans-serif';
-  window.Chart.defaults.color='#647188';
+  const styles=getComputedStyle(document.documentElement),color=name=>styles.getPropertyValue(name).trim();
+  window.Chart.defaults.color=color('--muted');
   trendChart=new window.Chart(document.getElementById('chart-trend'),{
     type:'bar',
     data:{labels:sorted.map(([w])=>w.slice(8)+'/'+w.slice(5,7)),datasets:[
-      {label:'Abertos',data:sorted.map(([,v])=>v.open),backgroundColor:'#7000bd',borderRadius:4,maxBarThickness:24},
+      {label:'Abertos',data:sorted.map(([,v])=>v.open),backgroundColor:color('--brand'),borderRadius:4,maxBarThickness:24},
       {label:'Concluídos',data:sorted.map(([,v])=>v.closed),backgroundColor:'#ff5f00',borderRadius:4,maxBarThickness:24}
     ]},
-    options:{animation:false,responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#242033',padding:12}},scales:{x:{grid:{display:false},border:{display:false},ticks:{font:{size:11},maxRotation:0}},y:{beginAtZero:true,grid:{color:'#eff1f6'},border:{display:false,dash:[4,4]},ticks:{stepSize:1,font:{size:11},padding:9}}}}
+    options:{animation:false,responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#242033',padding:12}},scales:{x:{grid:{display:false},border:{display:false},ticks:{font:{size:11},maxRotation:0}},y:{beginAtZero:true,grid:{color:color('--divider')},border:{display:false,dash:[4,4]},ticks:{stepSize:1,font:{size:11},padding:9}}}}
   });
   statusChart=new window.Chart(document.getElementById('chart-status'),{
     type:'doughnut',
-    data:{labels:['Abertos','Em andamento','Resolvidos','Cancelados'],datasets:[{data:['aberto','em_andamento','resolvido','cancelado'].map(s=>selected.filter(c=>c.status===s).length),backgroundColor:['#4987e2','#ff8c48','#24976a','#b8bfcc'],borderWidth:4,borderColor:'#fff',hoverOffset:2,borderRadius:3}]},
+    data:{labels:['Abertos','Em andamento','Resolvidos','Cancelados'],datasets:[{data:['aberto','em_andamento','resolvido','cancelado'].map(s=>selected.filter(c=>c.status===s).length),backgroundColor:['#4987e2','#ff8c48','#24976a','#b8bfcc'],borderWidth:4,borderColor:color('--surface'),hoverOffset:2,borderRadius:3}]},
     options:{animation:false,responsive:true,maintainAspectRatio:false,cutout:'78%',plugins:{legend:{display:false}}}
   });
 }

@@ -10,6 +10,10 @@ export function icon(name,size=20){
   return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+paths+'</svg>';
 }
 export const brandMark=()=>'<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="7" y="6" width="18" height="21" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 7v19M11 13l2-2 2 2M17 20l2 2 2-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+export function themeControl(className=''){
+  const dark=document.documentElement.dataset.theme==='dark';
+  return '<button type="button" class="theme-toggle '+className+'" data-theme-toggle aria-pressed="'+dark+'" title="Ativar modo '+(dark?'claro':'escuro')+'">'+icon('Moon',19).replace('<svg','<svg class="theme-moon"')+icon('Sun',19).replace('<svg','<svg class="theme-sun"')+'<span>Modo escuro</span></button>';
+}
 export function avatar(person,size='medium'){
   const content=person?.foto?'<img src="'+esc(person.foto)+'" alt="">':esc(initials(person?.nome));
   return '<span class="avatar avatar--'+size+'">'+content+'</span>';

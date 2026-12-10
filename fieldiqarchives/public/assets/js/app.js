@@ -47,6 +47,9 @@ const views={dashboard:renderDashboard,chamados:renderTickets,meuschamados:rende
 
 const notificationCenter=createNotificationCenter({toast,navigate,openTicket,reload:reloadData});
 const pushController=createPushController({render:renderView,toast,onNotification:notificationCenter.fromPush});
+window.addEventListener('fieldiq:theme-changed',()=>{
+  if(state.user&&state.ui.route==='dashboard'){disposeCharts();mountCharts();}
+});
 
 function toast(message){
   $('toast').textContent=message;

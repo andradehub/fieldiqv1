@@ -1,5 +1,13 @@
 # Funcionalidades e permissões
 
+## Aparência e modo escuro
+
+O botão **Modo escuro** permite alternar entre os temas claro e escuro antes ou depois do login, sem mudar a conta. Na equipe, está no menu lateral (em **Mais** no celular) e em **Meu perfil → Aparência**. No portal do cliente, aparece na tela de login e no cabeçalho após entrar.
+
+A preferência é salva apenas neste navegador, em `localStorage`, e compartilhada entre a área da equipe e o portal na mesma origem. Sem uma escolha salva, o aplicativo acompanha a aparência clara/escura do dispositivo. A escolha explícita prevalece sobre mudanças do sistema e sincroniza entre abas. Se o navegador bloquear o armazenamento, ainda é possível alternar durante a página aberta, sem garantir persistência.
+
+O tema é aplicado antes das folhas de estilo para evitar a troca de cores após o carregamento. Formulários, tabelas, indicadores, gráficos, etiquetas, detalhes, notificações e anexos acompanham o tema, preservando as cores de identidade. A troca não reencontra os dados nem substitui os formulários abertos; textos em edição permanecem. O controle funciona por teclado e informa seu estado por `aria-pressed`. Essa opção não representa certificação integral de acessibilidade; as demais melhorias serão tratadas separadamente.
+
 ## Perfis, zonas e permissões
 
 A cadeia de localização é **zona → local → elevador → chamado**. Cada técnico e supervisor pertence a uma zona. Capital e Interior são agrupamentos regionais; o limite de consulta operacional é a **zona**, não toda a região.

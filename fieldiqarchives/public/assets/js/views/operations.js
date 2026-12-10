@@ -1,6 +1,6 @@
 import {state,isSupervisor,isAdmin,roleName,regionName,zoneName,personName,isOnTicket} from '../core/state.js';
 import {esc,fmtTime,average,percent} from '../core/format.js';
-import {icon,heading,button,avatar,badge,metricCard,panelHeader,options,emptyState,notice} from '../components/ui.js';
+import {icon,heading,button,avatar,badge,metricCard,panelHeader,options,emptyState,notice,themeControl} from '../components/ui.js';
 export function renderAssets(){
   const {tab,search,zone}=state.ui.assets;
   const q=search.toLowerCase();
@@ -32,5 +32,5 @@ export function renderProfile(){
       <section class="panel profile-card"><div class="profile-cover"></div><div class="profile-identity"><div class="profile-photo">${avatar(user,'large')}<label class="profile-photo__edit" for="profile-photo-input" title="Alterar foto de perfil">${icon('Camera',16)}<span class="sr-only">Alterar foto de perfil</span><input class="sr-only" id="profile-photo-input" data-change="profile-photo" type="file" accept="image/png,image/jpeg,image/webp"></label></div><h2>${esc(user.nome)}</h2><p>${esc(user.cargo)}</p>${badge(roleName(user.role),'purple')}<div class="profile-id"><span>Matrícula</span><strong>${esc(user.matricula)}</strong></div></div></section>
       <div class="stack"><section class="panel">${panelHeader('Informações profissionais','Vínculo do colaborador no sistema')}<dl class="profile-details"><div><dt>${icon('UserRound',17)}Nome completo</dt><dd>${esc(user.nome)}</dd></div><div><dt>${icon('BadgeCheck',17)}Cargo</dt><dd>${esc(user.cargo)}</dd></div><div><dt>${icon('MapPin',17)}Zona da equipe</dt><dd>${esc(isAdmin()?'Todas as zonas':zoneName(user.zona_id))}</dd></div><div><dt>${icon('Map',17)}Região</dt><dd>${esc(regionName())}</dd></div></dl></section>
       <section class="panel">${panelHeader(isSupervisor()?'Atendimentos da sua equipe':'Seus atendimentos','Resumo dos registros associados à sua atuação')}<div class="profile-metrics"><div><span>Chamados</span><strong>${calls.length}</strong></div><div><span>Resolvidos</span><strong>${closed.length}</strong></div><div><span>Taxa de resolução</span><strong>${rate==null?'—':rate+'%'}</strong></div></div></section></div>
-    </div>`;
+    </div><section class="panel appearance-panel">${panelHeader('Aparência','Preferência de acessibilidade neste dispositivo')}<div class="appearance-body"><p>Use o modo escuro ou claro conforme sua preferência. A escolha é mantida neste navegador, inclusive no portal do cliente.</p>${themeControl()}</div></section>`;
 }
